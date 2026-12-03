@@ -30,6 +30,7 @@ ap.add_argument("--samples", type=int, default=12)
 ap.add_argument("--quality", default=None)
 ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
+ap.add_argument("--render-only", action="store_true", help="render selected segments and stop before full-film assembly")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
@@ -65,6 +66,9 @@ if not args.only_post:
         results = list(ex.map(render_seg, segs))
     if not all(results):
         sys.exit(1)
+    if args.render_only:
+        print("render-only complete: selected segments saved; assembly deferred", flush=True)
+        sys.exit(0)
 
 # ------------------------------------------------------------------ 2. join frames
 fdir = os.path.join(clip, "frames")
