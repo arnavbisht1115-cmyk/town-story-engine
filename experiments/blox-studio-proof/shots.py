@@ -56,7 +56,7 @@ shots = [
       ], move="creep", mood="sunny"),
     S(2.3, 4.6, "Kai found a glowing golden key.",
       "ins", "golden_key", [
-          A("Kai", [-0.2, -1.4], anim="think", face="curious", yaw=0),
+          A("Kai", [-0.2, -1.4], anim="think", face="think", yaw=0),
           A("Mira", [3.2, 0.5], anim="idle", face="curious", yaw=-35),
       ], focus="golden_key", move="push", mood="sunny"),
     S(4.6, 6.9, "Steve asked, did you take it?",
