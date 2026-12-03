@@ -35,6 +35,19 @@
           "who": "steve",
           "do": "shock",
           "at": "w8"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": "w0"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": -12,
+          "nod": 8,
+          "at": "w3"
         }
       ],
       "life": [
@@ -60,35 +73,6 @@
           "w0",
           0.6
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w5",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w9",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -122,6 +106,19 @@
           "do": "hold",
           "item": "golden_key",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "curious",
+          "at": "w3"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 8,
+          "nod": 18,
+          "at": "w5"
         }
       ],
       "life": [
@@ -164,42 +161,31 @@
         {
           "on": "prop:golden key",
           "size": "close",
-          "height": "chest",
-          "az": 0,
+          "height": "ground",
+          "az": -18,
           "at": "w5",
-          "move": "hold"
+          "move": "push",
+          "amount": 0.38,
+          "punch": "w5"
         },
         {
           "on": "kai",
           "size": "close",
           "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
+          "az": 28,
+          "at": "w10",
+          "move": "push",
+          "amount": 0.3,
+          "punch": "w10"
         },
         {
           "on": "kai",
           "size": "medium",
           "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
+          "az": -32,
           "at": "w13",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w10",
-          "move": "hold"
+          "move": "pull",
+          "amount": 0.18
         }
       ]
     },
@@ -245,6 +231,26 @@
           "do": "hold",
           "item": "golden_key",
           "at": "w0"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "angry",
+          "at": "w2"
+        },
+        {
+          "who": "steve",
+          "do": "look",
+          "turn": -15,
+          "nod": 0,
+          "at": "w4"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 10,
+          "nod": 0,
+          "at": "w8"
         }
       ],
       "life": [
@@ -258,35 +264,6 @@
           "show": "w14",
           "color": "#FF4444",
           "size": 1
-        }
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w8",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w14",
-          "move": "hold"
         }
       ]
     },
@@ -319,6 +296,19 @@
           "who": "kai",
           "do": "shock",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 0,
+          "nod": 15,
+          "at": "w11"
         }
       ],
       "life": [
@@ -344,32 +334,6 @@
           "w8",
           0.8
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w8",
-          "move": "push"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w14",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -411,6 +375,19 @@
           "do": "face",
           "face": "shock",
           "at": "w11"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 20,
+          "nod": 0,
+          "at": "w2"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": "w11"
         }
       ],
       "life": [
@@ -423,32 +400,6 @@
           "w8",
           0.5
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w13",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -497,6 +448,12 @@
           "do": "face",
           "face": "worried",
           "at": "w11"
+        },
+        {
+          "who": "shadow",
+          "do": "face",
+          "face": "angry",
+          "at": "w6"
         }
       ],
       "life": [
@@ -509,35 +466,6 @@
           "w7",
           0.5
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w12",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -586,6 +514,25 @@
           "do": "face",
           "face": "shock",
           "at": "w8"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w7"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w7"
+        },
+        {
+          "who": "mira",
+          "do": "look",
+          "turn": -18,
+          "nod": 5,
+          "at": "w9"
         }
       ],
       "life": [
@@ -599,35 +546,6 @@
           "show": "w8",
           "color": "#FFD700",
           "size": 0.7
-        }
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w5",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w8",
-          "move": "hold"
         }
       ]
     },
@@ -689,6 +607,19 @@
           "do": "hold",
           "item": "golden_key",
           "at": "w0"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w0"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 10,
+          "nod": 12,
+          "at": "w5"
         }
       ],
       "life": [
@@ -737,43 +668,6 @@
           "w13",
           0.8
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w12",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w13",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -805,6 +699,25 @@
           "who": "kai",
           "do": "fall_back",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": "w8"
+        },
+        {
+          "who": "shadow",
+          "do": "face",
+          "face": "angry",
+          "at": "w5"
+        },
+        {
+          "who": "shadow",
+          "do": "look",
+          "turn": 0,
+          "nod": -10,
+          "at": "w7"
         }
       ],
       "life": [
@@ -830,32 +743,6 @@
           "w10",
           0.8
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w13",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -908,6 +795,25 @@
           "do": "hold",
           "item": "golden_key",
           "at": "w0"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "angry",
+          "at": "w0"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w7"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 0,
+          "nod": 18,
+          "at": "w9"
         }
       ],
       "life": [
@@ -941,35 +847,6 @@
           "show": "w0",
           "color": "#FFD700",
           "size": 0.9
-        }
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w12",
-          "move": "hold"
         }
       ]
     },
@@ -1027,6 +904,13 @@
           "do": "hold",
           "item": "golden_key",
           "at": "w0"
+        },
+        {
+          "who": "kai",
+          "do": "look",
+          "turn": 0,
+          "nod": 22,
+          "at": "w2"
         }
       ],
       "life": [
@@ -1048,35 +932,6 @@
           "w10",
           0.5
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w12",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -1109,6 +964,12 @@
           "do": "face",
           "face": "happy",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "happy",
+          "at": "w8"
         }
       ],
       "life": [
@@ -1135,40 +996,6 @@
           0.8
         ]
       ],
-      "shots": [
-        {
-          "on": "prop:golden key",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w5",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": "kai",
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w7",
-          "move": "push"
-        },
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w12",
-          "move": "hold"
-        }
-      ],
       "props": [
         {
           "prop": "golden_key",
@@ -1179,6 +1006,36 @@
             0
           ],
           "yaw": 0
+        }
+      ],
+      "shots": [
+        {
+          "on": "prop:golden key",
+          "size": "close",
+          "height": "ground",
+          "az": 22,
+          "at": "w5",
+          "move": "push",
+          "amount": 0.32
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": -25,
+          "at": "w8",
+          "move": "push",
+          "amount": 0.28,
+          "punch": "w8"
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 35,
+          "at": "w12",
+          "move": "pull",
+          "amount": 0.15
         }
       ]
     },
@@ -1227,6 +1084,24 @@
           "do": "hold",
           "item": "golden_key",
           "at": "w0"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "happy",
+          "at": "w0"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w8"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "happy",
+          "at": "w8"
         }
       ],
       "life": [
@@ -1260,35 +1135,6 @@
           "show": "w12",
           "color": "#FFD700",
           "size": 0.8
-        }
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w6",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w11",
-          "move": "hold"
         }
       ]
     },
@@ -1336,6 +1182,24 @@
           "who": "mira",
           "do": "shock",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": "w5"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "angry",
+          "at": "w8"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "shock",
+          "at": "w8"
         }
       ],
       "life": [
@@ -1348,35 +1212,6 @@
           "w4",
           0.7
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w6",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w11",
-          "move": "hold"
-        }
       ]
     },
     {
@@ -1462,35 +1297,6 @@
           "w8",
           0.8
         ]
-      ],
-      "shots": [
-        {
-          "on": "kai",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w0",
-          "move": "hold"
-        },
-        {
-          "on": [
-            "kai",
-            "steve"
-          ],
-          "size": "medium",
-          "height": "chest",
-          "az": 0,
-          "at": "w5",
-          "move": "push"
-        },
-        {
-          "on": "steve",
-          "size": "close",
-          "height": "chest",
-          "az": 0,
-          "at": "w8",
-          "move": "hold"
-        }
       ]
     }
   ]
