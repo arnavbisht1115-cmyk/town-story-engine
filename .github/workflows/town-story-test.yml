@@ -1,0 +1,46 @@
+name: Town Story Engine - render test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python setup_check.py --fix
+          blender --version
+          ffmpeg -version | head -n 1
+
+      - name: Render bundled demo at preview quality
+        run: python make_video.py demo --jobs 2
+
+      - name: Upload MP4 and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: town-story-engine-test
+          path: |
+            bounce/clips/demo/out.mp4
+            bounce/clips/demo/
+          if-no-files-found: warn
+          retention-days: 7
