@@ -14,10 +14,10 @@ jobs:
       - name: Check out this repository
         uses: actions/checkout@v4
 
-      - name: Install Blender and FFmpeg
+      - name: Install Blender and FFmpeg with headless graphics libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,6 +30,7 @@ jobs:
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
+          ldconfig -p | grep -E 'libEGL.so.1|libGL.so.1'
 
       - name: Render bundled demo at preview quality
         run: python make_video.py demo --jobs 2
