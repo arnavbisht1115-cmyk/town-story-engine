@@ -1,8 +1,25 @@
-# Audio plan
+# Audio
 
-- Narration: energetic young narrator, clear English, fast but intelligible.
-- Separate dialogue/narration timing from shot timing; captions must follow measured spoken words.
-- Music: original mystery/suspense underscore, mixed well below voice.
-- SFX: soft metallic pickup, magical key shimmer, short whoosh as the key floats.
-- Avoid copyrighted chart music.
-- First validate the pipeline with a lightweight/available voice backend; only download large offline voice models after confirming runner disk/time budget and user approval for any external TTS service.
+## Voice
+- engine: kokoro
+- voice: am_adam
+- speed: 1.08
+- gap: 0.12
+
+A youthful, energetic narrator with clear pronunciation and short suspense pauses. Use the offline Kokoro backend for this small test. Do not send narration text to an external TTS service.
+
+## Music
+- s01: mystery
+- s02: suspense
+- s03: action
+- s04: suspense
+
+Original BlockRig synthesized underscore only, mixed well below the narration.
+
+## Sound effects
+- Soft classroom ambience.
+- Metallic pickup sound in shot 1.
+- Magical shimmer as the key glows in shot 2.
+- Short whoosh as Steve reaches in shot 3.
+- Floating shimmer and low suspense hit in shot 4.
+- No copyrighted songs or samples.
