@@ -1,5 +1,7 @@
 # Town Story Engine
 
+**Using only an Android phone?** Start with the [Android-only, no-paid-software guide](ANDROID.md).
+
 Make **"In this town..."** story videos: the vertical Roblox-style Shorts where a weird rule runs a whole town.
 Blocky characters in real Roblox clothing, bouncy animation, a narrator, one-word captions, fast cuts. You
 describe the idea; **Claude writes it, stages it, voices it and renders it** on your own computer.
