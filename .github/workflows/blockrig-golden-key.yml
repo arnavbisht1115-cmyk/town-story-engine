@@ -1,0 +1,51 @@
+name: BLOXORA Golden Key 10s MP4
+on:
+  push:
+    branches:
+      - experiments/blockrig-10s-test
+    paths:
+      - "experiments/blockrig/render/**"
+      - ".github/workflows/blockrig-golden-key.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: experiments/blockrig/render
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: experiments/blockrig/render/package.json
+      - name: Install system voice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+          mkdir -p public out
+          espeak-ng -v en-us+m3 -s 172 -w public/narration.wav "Kai found a strange key under his desk. It started glowing. Steve tried to grab it, but Kai pulled it away. Then the key floated all by itself!"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Render 10-second MP4
+        run: npm run render
+      - name: Verify MP4
+        run: |
+          test -s out/golden-key-test.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/golden-key-test.mp4
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloxora-golden-key-test-mp4
+          path: experiments/blockrig/render/out/golden-key-test.mp4
+          if-no-files-found: error
+          retention-days: 14
