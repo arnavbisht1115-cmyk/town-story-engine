@@ -2,7 +2,7 @@
   "cast": {
     "kai": "kai",
     "steve": "jax",
-    "mia": "mia",
+    "mira": "mia",
     "shadow": "fogg"
   },
   "beats": [
@@ -452,7 +452,7 @@
       ]
     },
     {
-      "text": "The next morning, Steve and Mia saw the shadow waving while Kai stood completely still.",
+      "text": "The next morning, Steve and Mira saw the shadow waving while Kai stood completely still.",
       "set": "school_hall",
       "place": {
         "kai": [
@@ -465,7 +465,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           4,
           0.5,
           22
@@ -488,7 +488,7 @@
           "at": "w8"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "shock",
           "at": "w9"
         },
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "text": "That's not your shadow, Mia whispered. It's trying to warn us.",
+      "text": "That's not your shadow, Mira whispered. It's trying to warn us.",
       "set": "school_hall",
       "place": {
         "kai": [
@@ -554,7 +554,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           4,
           0.5,
           22
@@ -567,7 +567,7 @@
       },
       "do": [
         {
-          "who": "mia",
+          "who": "mira",
           "do": "point",
           "xy": [
             -7,
@@ -576,7 +576,7 @@
           "at": "w0"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "face",
           "face": "worried",
           "at": "w3"
@@ -595,7 +595,7 @@
       "signs": [
         {
           "text": "FOLLOW IT",
-          "over": "mia",
+          "over": "mira",
           "show": "w8",
           "color": "#FFD700",
           "size": 0.7
@@ -645,7 +645,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           5,
           0.5,
           22
@@ -676,7 +676,7 @@
           "at": "w0"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "walk",
           "to": [
             4,
@@ -859,7 +859,7 @@
       ]
     },
     {
-      "text": "Steve shouted, Tell the truth, while Mia pointed at the golden key in Kai's pocket.",
+      "text": "Steve shouted, Tell the truth, while Mira pointed at the golden key in Kai's pocket.",
       "set": "school_hall_night",
       "place": {
         "kai": [
@@ -872,7 +872,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           0,
           2,
           22
@@ -889,7 +889,7 @@
           "at": "w0"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "point",
           "xy": [
             -3,
@@ -987,7 +987,7 @@
           0.5,
           -22
         ],
-        "mia": [
+        "mira": [
           4,
           0.5,
           22
@@ -1017,7 +1017,7 @@
           "at": "w14"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "face",
           "face": "happy",
           "at": "w14"
@@ -1196,7 +1196,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           5,
           0.5,
           22
@@ -1218,7 +1218,7 @@
           "at": "w10"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "wave",
           "at": "w11"
         },
@@ -1306,7 +1306,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           5,
           0.5,
           22
@@ -1333,7 +1333,7 @@
           "at": "w10"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "shock",
           "at": "w10"
         }
@@ -1393,7 +1393,7 @@
           0.5,
           22
         ],
-        "mia": [
+        "mira": [
           6,
           0.5,
           22
@@ -1430,7 +1430,7 @@
           "at": "w8"
         },
         {
-          "who": "mia",
+          "who": "mira",
           "do": "run",
           "to": [
             12,
