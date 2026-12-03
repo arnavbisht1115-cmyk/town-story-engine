@@ -7,3 +7,6 @@ Run from this directory with Node 20.19+:
 `npm run render`
 
 The GitHub Actions workflow creates offline narration with espeak-ng and renders the 10-second, 1080x1920, 30 fps MP4.
+
+
+Render workflow trigger check: source package and composition are committed; the Actions job is configured to build an offline narration track, render the MP4, verify duration and upload the artifact.
