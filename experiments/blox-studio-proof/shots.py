@@ -70,7 +70,7 @@ shots = [
       "mcu", "Kai", [
           A("Kai", [-1.8, -1.0], anim="talk", face="smug", yaw=0,
             talk=[0, 99]),
-          A("Steve", [1.8, -1.0], anim="idle", face="confused", yaw=-25),
+          A("Steve", [1.8, -1.0], anim="idle", face="think", yaw=-25),
           A("Mira", [0.0, 2.6], anim="shock", face="shock", yaw=0),
       ], move="creep", mood="sunny"),
     S(9.2, 12.0, "Behind him, his shadow stood up and waved.",
