@@ -1,0 +1,7 @@
+{
+  "name": "town-story-threejs-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "playwright": "1.57.0", "three": "0.182.0" }
+}

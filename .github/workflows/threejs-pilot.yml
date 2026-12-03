@@ -1,0 +1,42 @@
+name: Three.js character animation pilot
+on:
+  push:
+    branches: [experiments/threejs-pilot]
+    paths:
+      - "experiments/threejs-pilot/**"
+      - ".github/workflows/threejs-pilot.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: experiments/threejs-pilot/package.json
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install pilot dependencies
+        working-directory: experiments/threejs-pilot
+        run: npm install
+      - name: Install headless Chromium
+        working-directory: experiments/threejs-pilot
+        run: npx playwright install --with-deps chromium
+      - name: Render four-second 3D character test
+        working-directory: experiments/threejs-pilot
+        run: npm run render
+      - name: Verify MP4
+        working-directory: experiments/threejs-pilot
+        run: |
+          test -s out/town-story-threejs-pilot.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of json out/town-story-threejs-pilot.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: town-story-threejs-pilot-mp4
+          path: experiments/threejs-pilot/out/town-story-threejs-pilot.mp4
+          retention-days: 14
