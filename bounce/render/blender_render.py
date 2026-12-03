@@ -44,6 +44,7 @@ BLUR = float(opt("--blur", 0.5))
 DOF = float(opt("--dof", 0))          # 0 = auto from the look, >0 fixed f-stop, <0 off
 FR = opt("--frames", None)
 QUALITY = opt("--quality", "auto")
+THREADS = int(opt("--threads", "0"))
 if QUALITY == "auto":
     QUALITY = "final" if (RES[0] >= 1080 or SAMPLES >= 32) else "preview"
 FACES = os.path.join(ROOT, "assets", "generated", "faces")
@@ -61,6 +62,11 @@ scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
+# CI runners have a small, known CPU quota. A fixed thread count avoids Blender's
+# machine-wide auto-detection oversubscribing parallel segment workers.
+if THREADS > 0:
+    scene.render.threads_mode = "FIXED"
+    scene.render.threads = THREADS
 scene.frame_start, scene.frame_end = 1, len(frames)
 if FR:
     a, b = FR.split("-")
