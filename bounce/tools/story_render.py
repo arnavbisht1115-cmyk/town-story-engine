@@ -33,6 +33,7 @@ ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--render-only", action="store_true", help="render selected segments and stop before full-film assembly")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
+ap.add_argument("--threads", type=int, default=0, help="Blender threads per segment; 0 = auto")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
 ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
 args = ap.parse_args()
@@ -54,6 +55,8 @@ if not args.only_post:
                "--res", args.res, "--samples", str(args.samples), "--sheet-only", "--out", out]
         if args.quality:
             cmd += ["--quality", args.quality]
+        if args.threads > 0:
+            cmd += ["--threads", str(args.threads)]
         env = dict(os.environ, SEG=str(i))
         r = subprocess.run(cmd, env=env, capture_output=True, text=True)
         ok = "done ->" in r.stdout
