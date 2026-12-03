@@ -26,6 +26,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
       - name: Install Town Story Engine dependencies
         run: |
           python -m pip install --upgrade pip
@@ -52,6 +53,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         include:
           - batch: 1
@@ -82,7 +84,7 @@ jobs:
           path: bounce/clips/shadow_rule/
       - name: Render this independent scene batch
         run: |
-          python bounce/tools/story_render.py bounce/clips/shadow_rule --res 1080x1920 --samples 24 --quality final --segs "${{ matrix.segs }}" --jobs 1 --render-only
+          python bounce/tools/story_render.py bounce/clips/shadow_rule --res 1080x1920 --samples 24 --quality final --segs "${{ matrix.segs }}" --jobs 2 --render-only
       - name: Preserve rendered scene frames even if a later step fails
         if: always()
         uses: actions/upload-artifact@v4
