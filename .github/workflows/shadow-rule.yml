@@ -33,7 +33,7 @@ jobs:
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-      - name: Prepare Kai, Steve and Mia's film
+      - name: Prepare Kai, Steve and Mira's film
         run: python make_video.py new shadow_rule --script bounce/clips/shadow_rule/script.txt
       - name: Create narration and 70-second word timings
         run: python make_video.py voice shadow_rule --target 70
@@ -84,7 +84,7 @@ jobs:
           path: bounce/clips/shadow_rule/
       - name: Render this independent scene batch
         run: |
-          python bounce/tools/story_render.py bounce/clips/shadow_rule --res 1080x1920 --samples 24 --quality final --segs "${{ matrix.segs }}" --jobs 2 --render-only
+          python bounce/tools/story_render.py bounce/clips/shadow_rule --res 1080x1920 --samples 24 --quality final --segs "${{ matrix.segs }}" --jobs 1 --threads 2 --render-only
       - name: Preserve rendered scene frames even if a later step fails
         if: always()
         uses: actions/upload-artifact@v4
