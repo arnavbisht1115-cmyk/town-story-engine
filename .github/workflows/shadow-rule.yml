@@ -12,53 +12,122 @@ permissions:
   contents: read
 
 jobs:
-  render-shadow-rule:
+  prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 30
     steps:
       - name: Check out the film project
         uses: actions/checkout@v4
-
       - name: Install Blender, FFmpeg and headless graphics libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install Town Story Engine dependencies
         run: |
           python -m pip install --upgrade pip
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-          ldconfig -p | grep -E 'libEGL.so.1|libGL.so.1'
-
       - name: Prepare Kai, Steve and Mia's film
         run: python make_video.py new shadow_rule --script bounce/clips/shadow_rule/script.txt
-
       - name: Create narration and 70-second word timings
         run: python make_video.py voice shadow_rule --target 70
-
       - name: Check scene staging
         run: python make_video.py check shadow_rule
+      - name: Save prepared film inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadow-prepared
+          path: bounce/clips/shadow_rule/
+          if-no-files-found: error
+          retention-days: 14
 
-      - name: Render final-quality vertical MP4 (1080x1920, 24 samples)
-        run: python make_video.py final shadow_rule
-
-      - name: Upload the finished film
+  render-scenes:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: 1
+            segs: "0,1,2,3,4"
+          - batch: 2
+            segs: "5,6,7,8,9"
+          - batch: 3
+            segs: "10,11,12,13,14"
+    steps:
+      - name: Check out the film project
+        uses: actions/checkout@v4
+      - name: Install Blender, FFmpeg and headless graphics libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Town Story Engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python setup_check.py --fix
+      - name: Restore prepared story and narration
+        uses: actions/download-artifact@v4
+        with:
+          name: shadow-prepared
+          path: bounce/clips/shadow_rule/
+      - name: Render this independent scene batch
+        run: |
+          python bounce/tools/story_render.py bounce/clips/shadow_rule --res 1080x1920 --samples 24 --quality final --segs "${{ matrix.segs }}" --jobs 1
+      - name: Preserve rendered scene frames even if a later step fails
         if: always()
         uses: actions/upload-artifact@v4
         with:
+          name: shadow-scenes-batch-${{ matrix.batch }}
+          path: bounce/clips/shadow_rule/segs/
+          if-no-files-found: warn
+          retention-days: 14
+
+  assemble:
+    needs: render-scenes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the film project
+        uses: actions/checkout@v4
+      - name: Install FFmpeg and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Town Story Engine dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python setup_check.py --fix
+      - name: Restore prepared story and narration
+        uses: actions/download-artifact@v4
+        with:
+          name: shadow-prepared
+          path: bounce/clips/shadow_rule/
+      - name: Collect every independently rendered scene batch
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shadow-scenes-batch-*
+          merge-multiple: true
+          path: bounce/clips/shadow_rule/segs/
+      - name: Assemble the complete 70-second film
+        run: python bounce/tools/story_render.py bounce/clips/shadow_rule --only-post --res 1080x1920 --samples 24
+      - name: Upload the finished MP4
+        uses: actions/upload-artifact@v4
+        with:
           name: the-shadow-rule-70sec
-          path: |
-            bounce/clips/shadow_rule/out.mp4
-            bounce/clips/shadow_rule/script.txt
-            bounce/clips/shadow_rule/plan.json
-            bounce/clips/shadow_rule/timings.json
-            bounce/clips/shadow_rule/audio/vo.wav
+          path: bounce/clips/shadow_rule/out.mp4
           if-no-files-found: error
           retention-days: 14
