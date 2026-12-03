@@ -1,4 +1,4 @@
-name: Render The Shadow Rule (70 seconds)
+name: Render The Shadow Rule — Cinematic Remaster (70 seconds)
 
 on:
   workflow_dispatch:
@@ -46,8 +46,8 @@ jobs:
       - name: Check scene staging
         run: python make_video.py check shadow_rule
 
-      - name: Render vertical MP4 at the proven demo preview quality
-        run: python make_video.py preview shadow_rule
+      - name: Render final-quality vertical MP4 (1080x1920, 24 samples)
+        run: python make_video.py final shadow_rule
 
       - name: Upload the finished film
         if: always()

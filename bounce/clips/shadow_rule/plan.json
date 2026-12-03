@@ -13,12 +13,12 @@
         "kai": [
           -8,
           0.5,
-          90
+          -22
         ],
         "steve": [
           8,
           0.5,
-          -90
+          22
         ]
       },
       "do": [
@@ -60,6 +60,35 @@
           "w0",
           0.6
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w5",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w9",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -69,7 +98,7 @@
         "kai": [
           -2,
           0.5,
-          0
+          -22
         ]
       },
       "do": [
@@ -87,6 +116,12 @@
           "do": "face",
           "face": "smug",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
+          "at": "w10"
         }
       ],
       "life": [
@@ -95,18 +130,14 @@
       ],
       "props": [
         {
+          "prop": "golden_key",
+          "name": "golden key",
           "pos": [
             1,
             0.5,
-            0.15
+            0
           ],
-          "size": [
-            0.35,
-            0.18,
-            0.8
-          ],
-          "color": "#FFD700",
-          "name": "golden key"
+          "yaw": 20
         }
       ],
       "signs": [
@@ -128,6 +159,48 @@
           "w5",
           0.7
         ]
+      ],
+      "shots": [
+        {
+          "on": "prop:golden key",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w5",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w13",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w10",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -137,12 +210,12 @@
         "kai": [
           -3,
           0.5,
-          0
+          -22
         ],
         "steve": [
           3,
           0.5,
-          180
+          22
         ]
       },
       "do": [
@@ -166,6 +239,12 @@
           "do": "face",
           "face": "confused",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
+          "at": "w0"
         }
       ],
       "life": [
@@ -180,6 +259,35 @@
           "color": "#FF4444",
           "size": 1
         }
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w8",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w14",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -189,12 +297,12 @@
         "kai": [
           -3,
           0.5,
-          0
+          -22
         ],
         "shadow": [
           5,
           0.5,
-          180
+          12
         ]
       },
       "do": [
@@ -236,6 +344,32 @@
           "w8",
           0.8
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w8",
+          "move": "push"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w14",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -245,12 +379,12 @@
         "kai": [
           -2,
           0.5,
-          0
+          -22
         ],
         "shadow": [
           3,
           0.5,
-          180
+          12
         ]
       },
       "do": [
@@ -289,6 +423,32 @@
           "w8",
           0.5
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w13",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -298,22 +458,22 @@
         "kai": [
           -4,
           0.5,
-          0
+          -22
         ],
         "steve": [
           0,
           0.5,
-          0
+          22
         ],
         "mia": [
           4,
           0.5,
-          180
+          22
         ],
         "shadow": [
           -7,
           0.5,
-          90
+          -12
         ]
       },
       "do": [
@@ -349,6 +509,35 @@
           "w7",
           0.5
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w12",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -358,22 +547,22 @@
         "kai": [
           -4,
           0.5,
-          0
+          -22
         ],
         "steve": [
           0,
           0.5,
-          0
+          22
         ],
         "mia": [
           4,
           0.5,
-          180
+          22
         ],
         "shadow": [
           -7,
           0.5,
-          90
+          -12
         ]
       },
       "do": [
@@ -411,6 +600,35 @@
           "color": "#FFD700",
           "size": 0.7
         }
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w5",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w8",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -420,22 +638,22 @@
         "kai": [
           -5,
           0.5,
-          0
+          -22
         ],
         "steve": [
           0,
           0.5,
-          0
+          22
         ],
         "mia": [
           5,
           0.5,
-          180
+          22
         ],
         "shadow": [
           0,
           -5,
-          0
+          12
         ]
       },
       "do": [
@@ -464,6 +682,12 @@
             4,
             0.5
           ],
+          "at": "w0"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
           "at": "w0"
         }
       ],
@@ -513,6 +737,43 @@
           "w13",
           0.8
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w12",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w13",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -522,12 +783,12 @@
         "kai": [
           -2,
           0.5,
-          0
+          -22
         ],
         "shadow": [
           5,
           0.5,
-          180
+          12
         ]
       },
       "do": [
@@ -569,6 +830,32 @@
           "w10",
           0.8
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w13",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -578,17 +865,17 @@
         "kai": [
           -3,
           0.5,
-          0
+          -22
         ],
         "steve": [
           3,
           0.5,
-          180
+          22
         ],
         "mia": [
           0,
           2,
-          180
+          22
         ]
       },
       "do": [
@@ -615,6 +902,12 @@
           "do": "face",
           "face": "worried",
           "at": "w10"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
+          "at": "w0"
         }
       ],
       "life": [
@@ -649,6 +942,35 @@
           "color": "#FFD700",
           "size": 0.9
         }
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w12",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -658,22 +980,22 @@
         "kai": [
           0,
           0.5,
-          0
+          22
         ],
         "steve": [
           -4,
           0.5,
-          0
+          -22
         ],
         "mia": [
           4,
           0.5,
-          180
+          22
         ],
         "shadow": [
           0,
           -5,
-          0
+          12
         ]
       },
       "do": [
@@ -699,6 +1021,12 @@
           "do": "face",
           "face": "happy",
           "at": "w14"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
+          "at": "w0"
         }
       ],
       "life": [
@@ -720,6 +1048,35 @@
           "w10",
           0.5
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w12",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -729,12 +1086,12 @@
         "kai": [
           -2,
           0.5,
-          0
+          -22
         ],
         "shadow": [
           4,
           0.5,
-          180
+          12
         ]
       },
       "do": [
@@ -777,6 +1134,52 @@
           "w8",
           0.8
         ]
+      ],
+      "shots": [
+        {
+          "on": "prop:golden key",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w5",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w7",
+          "move": "push"
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w12",
+          "move": "hold"
+        }
+      ],
+      "props": [
+        {
+          "prop": "golden_key",
+          "name": "golden key",
+          "pos": [
+            0,
+            0.5,
+            0
+          ],
+          "yaw": 0
+        }
       ]
     },
     {
@@ -786,17 +1189,17 @@
         "kai": [
           -3,
           0.5,
-          0
+          -22
         ],
         "steve": [
           2,
           0.5,
-          180
+          22
         ],
         "mia": [
           5,
           0.5,
-          180
+          22
         ]
       },
       "do": [
@@ -818,6 +1221,12 @@
           "who": "mia",
           "do": "wave",
           "at": "w11"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
+          "at": "w0"
         }
       ],
       "life": [
@@ -852,6 +1261,35 @@
           "color": "#FFD700",
           "size": 0.8
         }
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w6",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w11",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -861,17 +1299,17 @@
         "kai": [
           -4,
           0.5,
-          0
+          -22
         ],
         "steve": [
           2,
           0.5,
-          180
+          22
         ],
         "mia": [
           5,
           0.5,
-          180
+          22
         ]
       },
       "do": [
@@ -910,6 +1348,35 @@
           "w4",
           0.7
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w6",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w11",
+          "move": "hold"
+        }
       ]
     },
     {
@@ -919,22 +1386,22 @@
         "kai": [
           -3,
           0.5,
-          0
+          -22
         ],
         "steve": [
           3,
           0.5,
-          180
+          22
         ],
         "mia": [
           6,
           0.5,
-          180
+          22
         ],
         "shadow": [
           -7,
           0.5,
-          90
+          -12
         ]
       },
       "do": [
@@ -995,6 +1462,35 @@
           "w8",
           0.8
         ]
+      ],
+      "shots": [
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w0",
+          "move": "hold"
+        },
+        {
+          "on": [
+            "kai",
+            "steve"
+          ],
+          "size": "medium",
+          "height": "chest",
+          "az": 0,
+          "at": "w5",
+          "move": "push"
+        },
+        {
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "at": "w8",
+          "move": "hold"
+        }
       ]
     }
   ]
