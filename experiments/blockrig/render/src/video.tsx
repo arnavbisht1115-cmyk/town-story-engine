@@ -25,7 +25,7 @@ function Character({x=0,z=0,color="#16b8ca",hair="#252525",name="Kai",reach=fals
   <mesh position={[0.22,0.34,0]} castShadow><boxGeometry args={[0.28,0.58,0.3]}/><meshStandardMaterial color="#27344b"/></mesh>
  </group>;
 }
-function GoldenKey({floating=false}:{floating?:boolean}) {
+function KeyProp({floating=false}:{floating?:boolean}) {
  const ref=useRef<THREE.Group>(null),frame=useCurrentFrame();
  useFrame(()=>{
   if(!ref.current)return;
@@ -36,7 +36,7 @@ function GoldenKey({floating=false}:{floating?:boolean}) {
  });
  const mat=<meshStandardMaterial color="#ffc928" metalness={0.85} roughness={0.2} emissive="#d88b00" emissiveIntensity={0.55}/>;
  return <group ref={ref} position={[0,1.25,0]} rotation={[0,0,.2]}>
-  <mesh position={[-.27,0,0]}>{<torusGeometry args={[.22,.075,12,28]}/ >}{mat}</mesh>
+  <mesh position={[-.27,0,0]}><torusGeometry args={[.22,.075,12,28]}/>{mat}</mesh>
   <mesh position={[.2,0,0]}><boxGeometry args={[.68,.12,.12]}/>{mat}</mesh>
   <mesh position={[.48,-.09,0]}><boxGeometry args={[.12,.2,.12]}/>{mat}</mesh>
   <mesh position={[.28,-.09,0]}><boxGeometry args={[.12,.2,.12]}/>{mat}</mesh>
@@ -79,7 +79,7 @@ function World({frame}:{frame:number}) {
   <Character x={1.1} z={1.0} color="#d83e4b" hair="#211d1c" name="Steve" reach={frame>126&&frame<210} react={frame>210}/>
   <Character x={2.5} z={-1.0} color="#ad69d8" hair="#34252d" name="Mia" react={frame>126}/>
   <group position={[-1.05,0,1.35]}>
-   <GoldenKey floating={floating}/>
+   <KeyProp floating={floating}/>
   </group>
   {frame>=126&&frame<210?<pointLight position={[-1.1,2,1.4]} color="#ffcf39" intensity={18} distance={5}/>:null}
   {floating?<pointLight position={[0,2.5,1]} color="#ffc928" intensity={24} distance={7}/>:null}
