@@ -6,16 +6,17 @@
 - Strong key light, soft fill, contact shadows, restrained bloom.
 - Keep faces in upper/middle safe area and captions clear of the key.
 
-## Cast identity requirements
-- Kai: classic blocky Roblox proportions, teal/blue hoodie, dark hair, distinct face.
-- Steve: classic blocky Roblox proportions, red/dark outfit, distinct face and hair.
-- Mia: classic blocky Roblox proportions, purple/pink outfit, distinct face and hair.
-- Keep the same model, outfit, proportions and accessories in every shot.
-- Expressions must visibly change: curious, shocked, embarrassed, angry.
-- Use actual Roblox R6/R15-compatible rigs/assets if available and permitted; otherwise use clearly labelled original test assets. Never imply unverified presets are the user's established characters.
+## Cast
+| Id | Preset | Default face | Accent |
+|---|---|---|---|
+| kai | boy | curious | #18C8D8 |
+| steve | popular-boy | confident | #E63946 |
+| mia | cute-girl | curious | #C77DFF |
+
+These are BlockRig's built-in blocky Roblox-style character presets with distinct clothing, hair and proportions. They are provisional stand-ins until the test can be rendered and visually reviewed. Preserve the names and accent colours in every shot.
 
 ## Location and prop
-- One detailed Roblox classroom: desks, chairs, whiteboard, windows, ceiling lights and textured floor.
+- One detailed Roblox classroom: desks with visible legs and drawers, chairs, whiteboard, windows, ceiling lights and textured floor.
 - One bright metallic golden key, large enough to read on a phone screen.
 - Key must be visibly held in shots 1–3 and visibly floating in shot 4.
 - Glow must illuminate nearby hands/face, not obscure the key silhouette.
