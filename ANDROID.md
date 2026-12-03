@@ -14,7 +14,7 @@ You do not need a laptop, Blender app, Claude Pro, or a paid video generator to 
 
 ## For a new episode
 
-Send the story idea and any changes to the cast in the ChatGPT conversation where this project is being maintained. The project files can be prepared in GitHub for you; a change under `bounce/clips/` automatically starts the render workflow. You should not need to edit Python, install Blender, or use a terminal on your phone.
+Send the story idea and any changes to the cast in the ChatGPT conversation where this project is being maintained. The current workflow is hard-wired to the `shadow_rule` episode; for a different episode, the workflow must also be updated to point at that episode before rendering. ChatGPT can prepare those GitHub changes for you. You should not need to edit Python, install Blender, or use a terminal on your phone.
 
 ## Important limits
 
