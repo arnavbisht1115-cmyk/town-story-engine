@@ -425,6 +425,9 @@ def build_compositor(lk):
         ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     except Exception:
         pass
+    # Register this node group as the scene compositor before creating
+    # Render Layers nodes; Blender 4.x rejects them in an unattached tree.
+    scene.compositing_node_group = ng
     N, L = ng.nodes, ng.links.new
     rl = N.new("CompositorNodeRLayers")
     cur = rl.outputs["Image"]
@@ -474,7 +477,6 @@ def build_compositor(lk):
     L(cur, back.inputs["Image"])
     out = N.new("NodeGroupOutput")
     L(back.outputs["Image"], out.inputs[0])
-    scene.compositing_node_group = ng
     try:
         scene.render.use_compositing = True
     except Exception:
