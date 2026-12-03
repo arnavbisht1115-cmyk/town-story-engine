@@ -1,7 +1,7 @@
 name: Three.js character animation pilot
 on:
   push:
-    branches: [experiments/threejs-pilot]
+    branches: [main, experiments/threejs-pilot]
     paths:
       - "experiments/threejs-pilot/**"
       - ".github/workflows/threejs-pilot.yml"
