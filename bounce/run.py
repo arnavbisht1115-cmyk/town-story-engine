@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--curves", action="store_true", help="plot channel curves only, no render")
     ap.add_argument("--sheet-only", action="store_true")
     ap.add_argument("--quality", default=None, help="preview | final (renderer default: auto by resolution)")
+    ap.add_argument("--threads", type=int, default=0, help="fixed Blender render threads; 0 = Blender auto")
     ap.add_argument("--look", default=None, help="look preset override: day | night | interior")
     args = ap.parse_args()
 
@@ -86,6 +87,8 @@ def main():
         cmd += ["--frames", args.frames]
     if args.quality:
         cmd += ["--quality", args.quality]
+    if args.threads > 0:
+        cmd += ["--threads", str(args.threads)]
     if args.look:
         cmd += ["--look", args.look]
     r = subprocess.run(cmd, capture_output=True, text=True)
