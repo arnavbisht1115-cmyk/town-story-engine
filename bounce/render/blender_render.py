@@ -432,15 +432,19 @@ def build_compositor(lk):
         cur = ex.outputs["Image"]
     if lk.get("bloom"):
         g = N.new("CompositorNodeGlare")
-        g.inputs["Type"].default_value = "BLOOM"
+        # Blender 4.0 uses legacy Glare node properties; the socket-based
+        # Type/Strength interface was introduced in later Blender releases.
+        g.glare_type = "FOG_GLOW"
+        g.quality = "HIGH" if final else "MEDIUM"
+        g.size = 8
         try:
-            g.inputs["Quality"].default_value = "HIGH" if final else "MEDIUM"
+            g.threshold = lk.get("bloom_threshold", 0.9)
         except Exception:
             pass
-        g.inputs["Threshold"].default_value = lk.get("bloom_threshold", 0.9)
-        g.inputs["Smoothness"].default_value = 0.25
-        g.inputs["Strength"].default_value = lk["bloom"]
-        g.inputs["Size"].default_value = lk.get("bloom_size", 0.55)
+        try:
+            g.mix = 0.0
+        except Exception:
+            pass
         L(cur, g.inputs["Image"])
         cur = g.outputs["Image"]
     to = N.new("CompositorNodeConvertColorSpace")
