@@ -2,6 +2,8 @@ name: Render The Shadow Rule — Cinematic Remaster (70 seconds)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [shadow-rule-character-remaster]
 
 permissions:
   contents: read
@@ -28,7 +30,7 @@ jobs:
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-      - name: Prepare Kai, Steve and Mia's film
+      - name: Prepare Kai, Steve and Mira's film
         run: python make_video.py new shadow_rule --script bounce/clips/shadow_rule/script.txt
       - name: Create narration and 70-second word timings
         run: python make_video.py voice shadow_rule --target 70
@@ -99,7 +101,7 @@ jobs:
       - name: Install FFmpeg and Python
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -121,6 +123,12 @@ jobs:
           path: bounce/clips/shadow_rule/segs/
       - name: Assemble the complete 70-second film
         run: python bounce/tools/story_render.py bounce/clips/shadow_rule --only-post --res 1080x1920 --samples 24
+      - name: Verify the finished film is exactly a 70-second vertical MP4
+        run: |
+          test -s bounce/clips/shadow_rule/out.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 bounce/clips/shadow_rule/out.mp4 | grep -qx '1080x1920'
+          DURATION=$(ffprobe -v error -show_entries format=duration -of csv=p=0 bounce/clips/shadow_rule/out.mp4)
+          python -c 'import sys; d=float(sys.argv[1]); print(f"Final duration: {d:.3f}s"); assert 69.5 <= d <= 70.5, f"Expected 70 seconds, got {d:.3f}"' "$DURATION"
       - name: Upload the finished MP4
         uses: actions/upload-artifact@v4
         with:

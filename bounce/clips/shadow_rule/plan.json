@@ -1,8 +1,8 @@
 {
   "cast": {
-    "kai": "kai",
-    "steve": "jax",
-    "mira": "mia",
+    "kai": "kai_custom",
+    "steve": "steve_custom",
+    "mira": "mira_custom",
     "shadow": "fogg"
   },
   "beats": [
@@ -53,19 +53,6 @@
       "life": [
         2,
         1
-      ],
-      "signs": [
-        {
-          "text": "ONE LIE = ONE MONSTER",
-          "pos": [
-            0,
-            -2,
-            8
-          ],
-          "show": "w0",
-          "color": "#FFD700",
-          "size": 0.8
-        }
       ],
       "sfx": [
         [
@@ -135,19 +122,6 @@
             0
           ],
           "yaw": 20
-        }
-      ],
-      "signs": [
-        {
-          "text": "GOLDEN KEY",
-          "pos": [
-            1,
-            0,
-            3.5
-          ],
-          "show": "w5",
-          "color": "#FFD700",
-          "size": 0.7
         }
       ],
       "sfx": [
@@ -256,15 +230,6 @@
       "life": [
         1,
         0
-      ],
-      "signs": [
-        {
-          "text": "LIE!",
-          "over": "kai",
-          "show": "w14",
-          "color": "#FF4444",
-          "size": 1
-        }
       ]
     },
     {
@@ -314,19 +279,6 @@
       "life": [
         0,
         0
-      ],
-      "signs": [
-        {
-          "text": "IT MOVED!",
-          "pos": [
-            0,
-            -2,
-            9
-          ],
-          "show": "w12",
-          "color": "#B58CFF",
-          "size": 1
-        }
       ],
       "sfx": [
         [
@@ -403,7 +355,7 @@
       ]
     },
     {
-      "text": "The next morning, Steve and Mia saw the shadow waving while Kai stood completely still.",
+      "text": "The next morning, Steve and Mira saw the shadow waving while Kai stood completely still.",
       "set": "school_hall",
       "place": {
         "kai": [
@@ -469,7 +421,7 @@
       ]
     },
     {
-      "text": "That's not your shadow, Mia whispered. It's trying to warn us.",
+      "text": "That's not your shadow, Mira whispered. It's trying to warn us.",
       "set": "school_hall",
       "place": {
         "kai": [
@@ -538,15 +490,6 @@
       "life": [
         1,
         0
-      ],
-      "signs": [
-        {
-          "text": "FOLLOW IT",
-          "over": "mira",
-          "show": "w8",
-          "color": "#FFD700",
-          "size": 0.7
-        }
       ]
     },
     {
@@ -626,26 +569,6 @@
         0,
         0
       ],
-      "signs": [
-        {
-          "text": "ABANDONED CLOCKTOWER",
-          "pos": [
-            0,
-            -2,
-            11
-          ],
-          "show": "w0",
-          "color": "#B58CFF",
-          "size": 0.8
-        },
-        {
-          "text": "GLOWING KEY",
-          "over": "kai",
-          "show": "w13",
-          "color": "#FFD700",
-          "size": 0.7
-        }
-      ],
       "props": [
         {
           "pos": [
@@ -724,19 +647,6 @@
         0,
         0
       ],
-      "signs": [
-        {
-          "text": "NO ESCAPE",
-          "pos": [
-            0,
-            -2,
-            8
-          ],
-          "show": "w9",
-          "color": "#FF4444",
-          "size": 0.9
-        }
-      ],
       "sfx": [
         [
           "thud",
@@ -746,7 +656,7 @@
       ]
     },
     {
-      "text": "Steve shouted, Tell the truth, while Mia pointed at the golden key in Kai's pocket.",
+      "text": "Steve shouted, Tell the truth, while Mira pointed at the golden key in Kai's pocket.",
       "set": "school_hall_night",
       "place": {
         "kai": [
@@ -835,19 +745,6 @@
           "color": "#FFD700",
           "name": "golden key"
         }
-      ],
-      "signs": [
-        {
-          "text": "TELL THE TRUTH",
-          "pos": [
-            0,
-            -2,
-            8
-          ],
-          "show": "w0",
-          "color": "#FFD700",
-          "size": 0.9
-        }
       ]
     },
     {
@@ -917,15 +814,6 @@
         0,
         0
       ],
-      "signs": [
-        {
-          "text": "I CONFESS",
-          "over": "kai",
-          "show": "w9",
-          "color": "#FFD700",
-          "size": 0.8
-        }
-      ],
       "sfx": [
         [
           "thud",
@@ -975,19 +863,6 @@
       "life": [
         0,
         0
-      ],
-      "signs": [
-        {
-          "text": "TRUTH BREAKS THE CURSE",
-          "pos": [
-            0,
-            -2,
-            9
-          ],
-          "show": "w8",
-          "color": "#FFD700",
-          "size": 0.8
-        }
       ],
       "sfx": [
         [
@@ -1123,19 +998,6 @@
           "color": "#FFD700",
           "name": "golden key"
         }
-      ],
-      "signs": [
-        {
-          "text": "THE END?",
-          "pos": [
-            0,
-            -2,
-            9
-          ],
-          "show": "w12",
-          "color": "#FFD700",
-          "size": 0.8
-        }
       ]
     },
     {
@@ -1215,7 +1077,7 @@
       ]
     },
     {
-      "text": "Not me, Kai shouted. His shadow twitched again, and everyone ran.",
+      "text": "Not me, Kai shouted. His shadow twitched again, and everyone ran. When the town went quiet, the clocktower bell rang once more. Mira spotted a second golden light on the roof. Steve picked up his skateboard and asked, 'Please tell me that's not another monster.' Kai looked down. His shadow was smiling.",
       "set": "park",
       "place": {
         "kai": [
@@ -1272,24 +1134,42 @@
             0.5
           ],
           "at": "w8"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "shock",
+          "at": "w13"
+        },
+        {
+          "who": "mira",
+          "do": "look",
+          "turn": 12,
+          "nod": 4,
+          "at": "w17"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "worried",
+          "at": "w27"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": "w38"
+        },
+        {
+          "who": "shadow",
+          "do": "face",
+          "face": "smug",
+          "at": "w43"
         }
       ],
       "life": [
         1,
         0
-      ],
-      "signs": [
-        {
-          "text": "THE SHADOW RULE LIVES ON",
-          "pos": [
-            0,
-            -2,
-            9
-          ],
-          "show": "w6",
-          "color": "#B58CFF",
-          "size": 0.8
-        }
       ],
       "sfx": [
         [
@@ -1297,6 +1177,37 @@
           "w8",
           0.8
         ]
+      ],
+      "shots": [
+        {
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": -25,
+          "at": "w15",
+          "move": "push",
+          "amount": 0.22,
+          "punch": "w15"
+        },
+        {
+          "on": "steve",
+          "size": "medium",
+          "height": "chest",
+          "az": 25,
+          "at": "w27",
+          "move": "push",
+          "amount": 0.18
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": -15,
+          "at": "w39",
+          "move": "push",
+          "amount": 0.25,
+          "punch": "w40"
+        }
       ]
     }
   ]
