@@ -55,3 +55,5 @@ jobs:
           path: bounce/clips/shadow_rule/out.mp4
           if-no-files-found: error
           retention-days: 14
+
+# Assembly-only recovery workflow: reuses the already-rendered scene artifacts.
