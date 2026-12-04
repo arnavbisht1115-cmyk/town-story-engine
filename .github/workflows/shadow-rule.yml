@@ -2,11 +2,6 @@ name: Render The Shadow Rule — Cinematic Remaster (70 seconds)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/shadow-rule.yml"
-      - "bounce/clips/shadow_rule/**"
 
 permissions:
   contents: read
