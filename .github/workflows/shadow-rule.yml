@@ -33,7 +33,7 @@ jobs:
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-      - name: Prepare Kai, Steve and Mira's film
+      - name: Prepare Kai, Steve and Mia's film
         run: python make_video.py new shadow_rule --script bounce/clips/shadow_rule/script.txt
       - name: Create narration and 70-second word timings
         run: python make_video.py voice shadow_rule --target 70
