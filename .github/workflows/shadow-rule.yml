@@ -68,10 +68,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Town Story Engine dependencies
+      - name: Install assembly-only dependencies
         run: |
           python -m pip install --upgrade pip
-          python setup_check.py --fix
+          python -m pip install -r requirements.txt
+          test -f settings.json || cp settings.example.json settings.json
+          test -f keys.env || cp keys.example.env keys.env
       - name: Restore prepared story and narration
         uses: actions/download-artifact@v4
         with:
