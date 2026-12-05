@@ -85,3 +85,14 @@ key hasn't expired. Delete the key at the same page any time to turn it off.
 ## Permanent recurring heroes
 
 Kai, Steve and Mira are the fixed core cast for the user's future Roblox story videos. Keep their identities and approved base appearances consistent across series. A new series may change their story roles, world and powers, but do not replace or rename the trio; powers and VFX are specific to each series unless the user explicitly says otherwise.
+
+
+## User-approved permanent visual references (highest priority)
+
+The user's three uploaded full-body images define the exact 3D appearance of the recurring trio. Use the same models in every episode and future series:
+
+- **Kai:** light warm peach complexion; thick spiky black hair; square Roblox face with dark brows/eyes and serious mouth; black hoodie with bright cyan piping and a large cyan **B** on the chest; dark trousers; dark blue/black sneakers.
+- **Mira:** warm light peach complexion; long voluminous chestnut-brown hair; pink bow clip on the left; happy closed-eye smile with rosy cheeks; white sleeveless top; silver necklace with blue pendant; pink pleated skirt with white hearts; white thigh-high socks; pink-and-white sneakers.
+- **Steve:** warm light peach complexion; tousled medium-brown hair; cheerful open smile; bright royal-blue zip hoodie over darker blue shirt; dark trousers; blue-and-white sneakers.
+
+These uploaded images override any older placeholder/proxy appearance notes, avatar recipes or series-bible descriptions. Do not use Kai's previous teal hair/amber stripe, Steve's previous copper curls/gauntlet, or Mira's previous purple bob/lilac jacket. Preserve the reference look exactly; only facial animation and story-specific VFX may change.
