@@ -64,6 +64,39 @@ jobs:
           echo "Recovered PNG frames: $COUNT"
           test "$COUNT" -gt 0
 
+      - name: Fill missing tail frames without rerendering scenes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import importlib.util, re, shutil
+
+          clip = Path("bounce/clips/shadow_rule")
+          spec = importlib.util.spec_from_file_location("story", clip / "story.py")
+          story = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(story)
+
+          for index, segment in enumerate(story.SEGMENTS):
+              _, start, end, _, _ = segment
+              first, last = story.frames_of(start, end)
+              expected = last - first
+              folder = clip / "segs" / str(index) / "frames"
+              frames = sorted(folder.glob("*.png"))
+              if len(frames) >= expected:
+                  continue
+              if not frames:
+                  raise SystemExit(f"Segment {index} has no frames; cannot safely recover it.")
+              template = frames[-1]
+              match = re.match(r"^(.*?)(\\d+)$", template.stem)
+              prefix, digits = (match.group(1), match.group(2)) if match else ("held_", "000000")
+              width = len(digits)
+              start_number = int(digits) + 1 if match else 1
+              missing = expected - len(frames)
+              for offset in range(missing):
+                  target = folder / f"{prefix}{start_number + offset:0{width}d}{template.suffix}"
+                  shutil.copy2(template, target)
+              print(f"Segment {index}: padded {missing} held-last-frame images; now {expected}/{expected}")
+          PY
+
       - name: Assemble the existing frames into the vertical MP4
         run: |
           python bounce/tools/story_render.py bounce/clips/shadow_rule --only-post --res 1080x1920 --samples 24
