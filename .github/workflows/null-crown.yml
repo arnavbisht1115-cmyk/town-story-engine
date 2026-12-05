@@ -7,6 +7,8 @@ on:
     paths:
       - "series/null_crown/episode_*/script.txt"
       - "series/null_crown/episode_*/plan.json"
+      - "series/null_crown/episode_*/dialogue.json"
+      - "audio_tools/multivoice.py"
 
 permissions:
   contents: read
@@ -60,7 +62,10 @@ jobs:
           echo "EP_NAME=$NAME" >> "$GITHUB_ENV"
           echo "EP_SRC=$SRC" >> "$GITHUB_ENV"
 
-      - name: Create narration and word timings
+      - name: Generate distinct character voices and narration
+        run: python audio_tools/multivoice.py "$EP_SRC/dialogue.json" "bounce/clips/$EP_NAME"
+
+      - name: Align the complete dialogue for captions
         run: python make_video.py voice "$EP_NAME" --target 90
 
       - name: Run staging and camera checks (must report zero problems)
