@@ -12,29 +12,36 @@ In Veyra, a city built around a fallen star, three teenagers awaken impossible p
 
 **Permanent core-cast rule:** Kai, Steve and Mira are the user's fixed recurring trio across every future series. Never rename, replace or redesign their base identities; preserve each hero's approved face, hair, outfit silhouette, body proportions and colors in every series and episode. New series may give them a completely new world, story and power system. Powers and their VFX are series-specific and must not carry over unless the user explicitly asks. Never duplicate a protagonist in a shot.
 
-### 1. KAI VALE — boy, 15
-- **Role:** impulsive lead, emotionally brave, hides fear with jokes.
-- **Power:** Blinkback — rewinds his own position and movement by up to three seconds. It does not rewind the world.
-- **Cost:** each use erases a tiny personal memory; repeated use makes him forget important people.
-- **Look:** warm medium-brown skin, angular Roblox face, tousled deep-teal hair, cobalt-blue hoodie with one bright amber diagonal stripe, black cargo trousers, white high-top shoes.
-- **Signature VFX:** three translucent blue after-images, brief amber clock-sparks around his left wrist.
-- **Silhouette rule:** hoodie + teal hair + amber stripe.
+### Official reference-image designs — locked for all five episodes and future series
 
-### 2. STEVE ORIN — boy, 16
-- **Role:** bold, funny, protective, initially treats danger like a game.
-- **Power:** Stormforge — pulls metal objects together and channels blue-white lightning through them; cannot create metal from nothing.
-- **Cost:** his hands become numb after a large discharge.
-- **Look:** tan skin, short copper-brown curls, charcoal sleeveless jacket over a pale grey shirt, orange utility straps, dark trousers, one chunky metal gauntlet on right forearm.
-- **Signature VFX:** branching electric-blue arcs that travel only along metal.
-- **Silhouette rule:** copper curls + orange straps + single right gauntlet.
+The three user-uploaded reference images are the visual source of truth. Recreate these exact Roblox-style designs as 3D models; do not reinterpret, recolor, simplify into generic avatars, or substitute older proxy characters. Preserve complexion, hair silhouette, face expression style, clothing, shoes and accessories. The reference images show front three-quarter/full-body views; unseen back/side details should be conservatively inferred from the visible design, not invented as new costume elements.
 
-### 3. MIRA SOL — girl, 15
-- **Role:** observant strategist, dry humor, notices patterns everyone else misses.
-- **Power:** Gravity Weave — creates violet ribbon-like force lines to lift, pull or redirect objects. Initially cannot affect living beings.
-- **Cost:** overuse makes her lose balance and temporarily feel gravity sideways.
-- **Look:** deep-brown skin, short midnight-purple bob, small silver star hair clip, white-lilac cropped jacket, dark violet trousers, silver boots.
-- **Signature VFX:** thin luminous violet ribbons with tiny star motes.
-- **Silhouette rule:** purple bob + star clip + lilac jacket.
+#### KAI — black hoodie with cyan B
+- Boy with light warm peach skin complexion; square/blocky Roblox head and hands.
+- Thick, tousled, spiky black hair with layered swept fringe.
+- Dark eyebrows, black eyes, stern/serious neutral mouth.
+- Black hooded sweatshirt with hood, front pocket and drawstrings; bright electric-cyan piping around shoulder/upper torso and down sleeves; large cyan capital **B** on chest.
+- Dark navy/black trousers; dark navy/black lace-up sneakers with blue accents.
+- No teal hair, amber stripe, cargo redesign or alternate outfit.
+
+#### MIRA — white top and pink heart skirt
+- Girl with warm light peach complexion; square/blocky Roblox body and hands.
+- Very long, voluminous chestnut-brown hair, center-parted and flowing past waist; small pink bow clip on the left side.
+- Happy face: closed curved eyes with lashes, rosy cheeks and open smiling mouth.
+- White sleeveless fitted top; delicate silver necklace with bright blue pendant.
+- Pink pleated skirt with repeated small white heart motifs.
+- White thigh-high socks/leggings; pink-and-white sneakers.
+- Do not shorten hair, change to purple bob/lilac jacket, or remove bow, necklace, heart pattern or pink shoes.
+
+#### STEVE — bright blue hoodie
+- Boy with warm light peach complexion; square/blocky Roblox head and hands.
+- Tousled, layered medium-brown hair with swept fringe.
+- Cheerful face: dark brows/eyes and broad open smile.
+- Bright royal-blue zip hoodie/jacket with hood and drawstrings over a darker blue shirt; visible front pockets/panel seams.
+- Dark navy trousers; blue-and-white sneakers.
+- Do not change to copper curls, charcoal vest, orange straps or metal gauntlet.
+
+**Production lock:** one canonical 3D model for each of these three references, reused unchanged across all five episodes. Facial expressions may animate while preserving each character's identity. Powers/VFX may vary by series, but must not alter base clothing, complexion, hair or accessories. Keep Kai, Mira and Steve visually distinct and never duplicate a hero in a shot.
 
 ## Antagonist
 **THE CURATOR:** a tall, faceless figure in a cracked porcelain mask and long ink-black coat. He collects the memories lost when powers are used. His voice is calm, never shouty. He wants the Null Crown opened because he believes the city can be saved by erasing every painful memory. His plan would also erase identity and free the star-eater beneath Veyra.
