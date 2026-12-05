@@ -1,8 +1,8 @@
 {
   "cast": {
-    "kai": "kai",
-    "steve": "jax",
-    "mira": "mia",
+    "kai": "kai_custom",
+    "steve": "steve_custom",
+    "mira": "mira_custom",
     "shadow": "fogg"
   },
   "beats": [
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "text": "The next morning, Steve and Mia saw the shadow waving while Kai stood completely still.",
+      "text": "The next morning, Steve and Mira saw the shadow waving while Kai stood completely still.",
       "set": "school_hall",
       "place": {
         "kai": [
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "text": "That's not your shadow, Mia whispered. It's trying to warn us.",
+      "text": "That's not your shadow, Mira whispered. It's trying to warn us.",
       "set": "school_hall",
       "place": {
         "kai": [
@@ -546,6 +546,27 @@
           "show": "w8",
           "color": "#FFD700",
           "size": 0.7
+        }
+      ],
+      "shots": [
+        {
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 12,
+          "at": "w0",
+          "move": "push",
+          "amount": 0.32,
+          "punch": "w0"
+        },
+        {
+          "on": "shadow",
+          "size": "medium",
+          "height": "chest",
+          "az": -18,
+          "at": "w7",
+          "move": "pull",
+          "amount": 0.2
         }
       ]
     },
@@ -746,7 +767,7 @@
       ]
     },
     {
-      "text": "Steve shouted, Tell the truth, while Mia pointed at the golden key in Kai's pocket.",
+      "text": "Steve shouted, Tell the truth, while Mira pointed at the golden key in Kai's pocket.",
       "set": "school_hall_night",
       "place": {
         "kai": [
@@ -1215,7 +1236,7 @@
       ]
     },
     {
-      "text": "Not me, Kai shouted. His shadow twitched again, and everyone ran.",
+      "text": "Not me, Kai shouted. His shadow twitched again, and everyone ran. Then the key flashed in Kai's hand. He looked at Steve and Mira and admitted he had lied again. The monster shrank, the clock chimed, and every shadow returned to normal. This time, Kai kept his promise. And for once, nobody ran.",
       "set": "park",
       "place": {
         "kai": [
@@ -1272,6 +1293,35 @@
             0.5
           ],
           "at": "w8"
+        },
+        {
+          "who": "kai",
+          "do": "hold",
+          "item": "golden_key",
+          "at": "w14"
+        },
+        {
+          "who": "shadow",
+          "do": "hide",
+          "at": "w38"
+        },
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "happy",
+          "at": "w49"
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w51"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "happy",
+          "at": "w51"
         }
       ],
       "life": [
@@ -1297,6 +1347,56 @@
           "w8",
           0.8
         ]
+      ],
+      "props": [
+        {
+          "prop": "golden_key",
+          "name": "golden key",
+          "pos": [
+            0,
+            0.5,
+            0.15
+          ],
+          "yaw": 0
+        }
+      ],
+      "shots": [
+        {
+          "on": "prop:golden key",
+          "size": "close",
+          "height": "ground",
+          "az": 20,
+          "at": "w14",
+          "move": "push",
+          "amount": 0.3
+        },
+        {
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": -20,
+          "at": "w18",
+          "move": "push",
+          "amount": 0.25
+        },
+        {
+          "on": "shadow",
+          "size": "wide",
+          "height": "high",
+          "az": -25,
+          "at": "w35",
+          "move": "pull",
+          "amount": 0.2
+        },
+        {
+          "on": "kai",
+          "size": "medium",
+          "height": "chest",
+          "az": 20,
+          "at": "w48",
+          "move": "push",
+          "amount": 0.2
+        }
       ]
     }
   ]
