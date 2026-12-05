@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "engine": "edge-tts",
+  "segments": [
+    {
+      "speaker": "NARRATOR",
+      "text": "The Curator offered Kai his memories back.\n\nAll of them.\n\nHe waited in the Memory Market, a hidden street beneath Veyra where people traded forgotten moments like coins. Glass lanterns showed smiling faces, lost birthdays and voices that no one could remember.\n\nKai saw the woman from the vial.\n\nHis mother.\n\nThe Curator held out a glowing bottle."
+    },
+    {
+      "speaker": "CURATOR",
+      "text": "One step closer, and you can remember everything."
+    },
+    {
+      "speaker": "NARRATOR",
+      "text": "Steve pulled Kai back."
+    },
+    {
+      "speaker": "STEVE",
+      "text": "That's obviously a trap."
+    },
+    {
+      "speaker": "NARRATOR",
+      "text": "Mira studied the market stalls. Every bottle was connected by a thin black thread to the same underground machine.\n\nThe Curator wasn't collecting memories to heal the city. He was feeding them into the crown.\n\nMira found the truth carved behind the machine: the Null Crown was not a weapon. It was a lock. It kept a star-eater trapped beneath Veyra.\n\nThe Curator believed the creature could erase every painful memory in the city. But if the crown opened, it would erase the people who carried those memories too.\n\nThe Curator removed his mask.\n\nBeneath it was not a monster. It was an ordinary, exhausted man with silver eyes."
+    },
+    {
+      "speaker": "CURATOR",
+      "text": "I lost my daughter,"
+    },
+    {
+      "speaker": "NARRATOR",
+      "text": "he said."
+    },
+    {
+      "speaker": "CURATOR",
+      "text": "I only want a world where nobody has to hurt."
+    },
+    {
+      "speaker": "NARRATOR",
+      "text": "Kai understood the pain. But he refused the bottle.\n\nThe Curator's expression changed.\n\nThe floor split. Black chains burst from the machine and wrapped around Steve and Mira.\n\nKai blinked forward, but the amber mark spread across his entire hand. He couldn't remember his mother's face anymore.\n\nMira shouted,"
+    },
+    {
+      "speaker": "MIRA",
+      "text": "The crown is opening!"
+    },
+    {
+      "speaker": "NARRATOR",
+      "text": "Far below, a giant eye opened inside the star-shaped door.\n\nThe Curator stepped toward it."
+    },
+    {
+      "speaker": "CURATOR",
+      "text": "Forgive me,"
+    },
+    {
+      "speaker": "NARRATOR",
+      "text": "he whispered.\n\nThen the whole city went dark.\n\nAnd the eye looked up."
+    }
+  ]
+}
