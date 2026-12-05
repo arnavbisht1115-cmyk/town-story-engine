@@ -10,9 +10,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -20,9 +20,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -48,6 +48,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -55,9 +78,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -65,9 +88,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -93,6 +116,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w11",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -100,9 +146,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -110,9 +156,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -138,6 +184,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -145,9 +214,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -155,9 +224,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -183,6 +252,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w6",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -190,9 +282,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -200,9 +292,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -228,6 +320,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w5",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -235,9 +350,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -245,9 +360,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -273,6 +388,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -280,9 +418,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -290,9 +428,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -318,6 +456,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w8",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -325,9 +486,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -335,9 +496,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -363,6 +524,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w5",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -370,9 +554,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -380,9 +564,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -408,6 +592,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -415,9 +613,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -425,9 +623,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -453,6 +651,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -460,9 +672,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -470,9 +682,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -498,6 +710,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -505,9 +731,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -515,9 +741,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -543,6 +769,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -550,9 +790,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -560,9 +800,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -588,6 +828,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -595,9 +849,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -605,9 +859,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -633,6 +887,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -640,9 +917,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -650,9 +927,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -678,6 +955,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -685,9 +985,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -695,9 +995,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -723,6 +1023,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w7",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -730,9 +1053,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -740,9 +1063,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -768,6 +1091,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -775,9 +1121,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -785,9 +1131,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -813,6 +1159,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -820,9 +1189,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -830,9 +1199,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -858,6 +1227,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w4",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -865,9 +1257,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -875,9 +1267,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -903,6 +1295,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w4",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -910,9 +1325,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -920,9 +1335,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -948,6 +1363,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w4",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -955,9 +1393,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -965,9 +1403,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -993,6 +1431,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1000,9 +1461,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1010,9 +1471,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1038,6 +1499,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w5",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1045,9 +1529,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1055,9 +1539,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1083,6 +1567,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1090,9 +1597,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1100,9 +1607,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1128,6 +1635,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1135,9 +1665,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1145,9 +1675,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1173,6 +1703,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1180,9 +1724,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1190,9 +1734,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1218,6 +1762,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1225,9 +1783,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1235,9 +1793,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1263,6 +1821,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1270,9 +1842,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1280,9 +1852,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1308,6 +1880,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1315,9 +1901,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1325,9 +1911,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1353,6 +1939,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1360,9 +1969,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1370,9 +1979,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1398,6 +2007,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w4",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1405,9 +2037,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1415,9 +2047,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1443,6 +2075,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1450,9 +2105,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1460,9 +2115,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1488,6 +2143,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1495,9 +2164,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1505,9 +2174,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1533,6 +2202,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1540,9 +2232,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1550,9 +2242,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1578,6 +2270,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1585,9 +2300,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1595,9 +2310,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1623,6 +2338,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1630,9 +2359,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1640,9 +2369,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1668,6 +2397,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -1675,9 +2418,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1685,9 +2428,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1713,6 +2456,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1720,9 +2486,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1730,9 +2496,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1758,6 +2524,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1765,9 +2554,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1775,9 +2564,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1803,6 +2592,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w6",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1810,9 +2622,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1820,9 +2632,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1848,6 +2660,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w3",
+          "on": "mira",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1855,9 +2690,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1865,9 +2700,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1893,6 +2728,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w5",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1900,9 +2758,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1910,9 +2768,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1938,6 +2796,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1945,9 +2826,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -1955,9 +2836,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -1983,6 +2864,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -1990,9 +2894,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2000,9 +2904,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2028,6 +2932,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w7",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -2035,9 +2962,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2045,9 +2972,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2073,6 +3000,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -2080,9 +3021,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2090,9 +3031,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2118,6 +3059,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "steve",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -2125,9 +3089,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2135,9 +3099,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2163,6 +3127,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -2170,9 +3148,9 @@
       "set": "school_front",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2180,9 +3158,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2208,6 +3186,29 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        },
+        {
+          "at": "w2",
+          "on": "kai",
+          "size": "close",
+          "height": "chest",
+          "az": 0,
+          "move": "push",
+          "amount": 0.18
+        }
       ]
     },
     {
@@ -2215,9 +3216,9 @@
       "set": "baseplate_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2225,9 +3226,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2253,6 +3254,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -2260,9 +3275,9 @@
       "set": "school_hall_night",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2270,9 +3285,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2298,6 +3313,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     },
     {
@@ -2305,9 +3334,9 @@
       "set": "park",
       "place": {
         "kai": [
-          -3,
+          -8,
           0,
-          20
+          0
         ],
         "steve": [
           0,
@@ -2315,9 +3344,9 @@
           0
         ],
         "mira": [
-          3,
+          8,
           0,
-          -20
+          0
         ]
       },
       "do": [
@@ -2343,6 +3372,20 @@
       "life": [
         2,
         1
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "kai",
+            "steve",
+            "mira"
+          ],
+          "size": "wide",
+          "height": "chest",
+          "az": 0,
+          "move": "hold"
+        }
       ]
     }
   ]
