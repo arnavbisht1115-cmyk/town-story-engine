@@ -1,59 +1,95 @@
-name: Build The Null Crown — Episode 1 Pilot
+name: Build The Null Crown — All 5 Episodes
 
 on:
+  workflow_dispatch:
   push:
     branches: [series-null-crown]
-  workflow_dispatch:
+    paths:
+      - "series/null_crown/**"
+      - ".github/workflows/null-crown.yml"
 
 permissions:
   contents: read
 
+# One workflow, five independent episode jobs. GitHub can render them in parallel.
 jobs:
-  episode-01:
+  render-episode:
+    name: Episode ${{ matrix.episode }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        episode: [1, 2, 3, 4, 5]
+
     steps:
       - name: Check out series
         uses: actions/checkout@v4
+
       - name: Install Blender, FFmpeg and graphics libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Install and verify engine dependencies
         run: |
           python -m pip install --upgrade pip
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-      - name: Prepare episode folder
+
+      - name: Prepare episode
+        shell: bash
         run: |
-          python make_video.py new null_crown_ep01 --script series/null_crown/episode_01/script.txt
-          cp series/null_crown/episode_01/plan.json bounce/clips/null_crown_ep01/plan.json
+          set -euo pipefail
+          EP="$(printf '%02d' "${{ matrix.episode }}")"
+          NAME="null_crown_ep${EP}"
+          SRC="series/null_crown/episode_${EP}"
+          python make_video.py new "$NAME" --script "$SRC/script.txt"
+          cp "$SRC/plan.json" "bounce/clips/$NAME/plan.json"
+          echo "EP_NAME=$NAME" >> "$GITHUB_ENV"
+          echo "EP_SRC=$SRC" >> "$GITHUB_ENV"
+
       - name: Create narration and word timings
-        run: python make_video.py voice null_crown_ep01 --target 90
-      - name: Validate staging, camera and hook
-        run: python make_video.py check null_crown_ep01
-      - name: Render low-resolution preview and run frame QC
-        run: python make_video.py preview null_crown_ep01
-      - name: Render final vertical episode
-        run: python make_video.py final null_crown_ep01 --jobs 2
-      - name: Verify finished video
+        run: python make_video.py voice "$EP_NAME" --target 90
+
+      - name: Run staging and camera checks
+        shell: bash
         run: |
-          ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of json bounce/clips/null_crown_ep01/out.mp4
-          test -s bounce/clips/null_crown_ep01/out.mp4
-      - name: Upload Episode 1 and production files
+          set -o pipefail
+          python make_video.py check "$EP_NAME" 2>&1 | tee "bounce/clips/$EP_NAME/check.log"
+
+      - name: Render low-resolution preview and frame QC
+        run: python make_video.py preview "$EP_NAME"
+
+      - name: Render final vertical episode
+        run: python make_video.py final "$EP_NAME" --jobs 2
+
+      - name: Verify finished video
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "bounce/clips/$EP_NAME/out.mp4"
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of json "bounce/clips/$EP_NAME/out.mp4" | tee "bounce/clips/$EP_NAME/video_info.json"
+
+      - name: Upload episode video and production files
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: null-crown-episode-01-pilot
+          name: null-crown-episode-${{ matrix.episode }}
           path: |
-            bounce/clips/null_crown_ep01/out.mp4
-            bounce/clips/null_crown_ep01/script.txt
-            bounce/clips/null_crown_ep01/plan.json
-            bounce/clips/null_crown_ep01/timings.json
-            bounce/clips/null_crown_ep01/audio/
-          if-no-files-found: error
+            bounce/clips/null_crown_ep*/out.mp4
+            bounce/clips/null_crown_ep*/script.txt
+            bounce/clips/null_crown_ep*/plan.json
+            bounce/clips/null_crown_ep*/timings.json
+            bounce/clips/null_crown_ep*/check.log
+            bounce/clips/null_crown_ep*/video_info.json
+            bounce/clips/null_crown_ep*/audio/
+          if-no-files-found: warn
           retention-days: 14
