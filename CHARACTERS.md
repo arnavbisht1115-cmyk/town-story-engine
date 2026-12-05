@@ -80,3 +80,8 @@ key hasn't expired. Delete the key at the same page any time to turn it off.
 - `avatars_classic/<name>.json`: the recipe (skin colours, shirt, pants, accessories).
 - `assets/avatars_classic/<name>/`: the built character the renderer uses.
 - `assets/cache/`: downloaded Roblox files (everything the bundled characters need is already here).
+
+
+## Permanent recurring heroes
+
+Kai, Steve and Mira are the fixed core cast for the user's future Roblox story videos. Keep their identities and approved base appearances consistent across series. A new series may change their story roles, world and powers, but do not replace or rename the trio; powers and VFX are specific to each series unless the user explicitly says otherwise.
