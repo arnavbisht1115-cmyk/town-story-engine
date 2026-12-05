@@ -10,8 +10,7 @@ In Veyra, a city built around a fallen star, three teenagers awaken impossible p
 
 ## Main cast — visual continuity lock
 
-**Series-only power rule:** Blinkback, Stormforge and Gravity Weave belong exclusively to *The Null Crown*. They must not carry into future series. Each new series gets a fresh cast, power system, visual effects and lore.
-These are the only three protagonists. Keep their faces, hair, outfits, body proportions, colors and signature effects identical in every episode. Never duplicate a protagonist in a shot.
+**Permanent core-cast rule:** Kai, Steve and Mira are the user's fixed recurring trio across every future series. Never rename, replace or redesign their base identities; preserve each hero's approved face, hair, outfit silhouette, body proportions and colors in every series and episode. New series may give them a completely new world, story and power system. Powers and their VFX are series-specific and must not carry over unless the user explicitly asks. Never duplicate a protagonist in a shot.
 
 ### 1. KAI VALE — boy, 15
 - **Role:** impulsive lead, emotionally brave, hides fear with jokes.
