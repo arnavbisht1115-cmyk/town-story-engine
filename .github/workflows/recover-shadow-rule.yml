@@ -86,7 +86,7 @@ jobs:
               if not frames:
                   raise SystemExit(f"Segment {index} has no frames; cannot safely recover it.")
               template = frames[-1]
-              match = re.match(r"^(.*?)(\\d+)$", template.stem)
+              match = re.match(r"^(.*?)(\d+)$", template.stem)
               prefix, digits = (match.group(1), match.group(2)) if match else ("held_", "000000")
               width = len(digits)
               start_number = int(digits) + 1 if match else 1
