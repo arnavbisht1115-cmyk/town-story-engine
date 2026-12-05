@@ -11,6 +11,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: null-crown-five-episode-build
+  cancel-in-progress: true
+
 # One workflow, five independent episode jobs. GitHub can render them in parallel.
 jobs:
   render-episode:
@@ -59,14 +63,40 @@ jobs:
       - name: Create narration and word timings
         run: python make_video.py voice "$EP_NAME" --target 90
 
-      - name: Run staging and camera checks
+      - name: Run staging and camera checks (must report zero problems)
         shell: bash
         run: |
           set -o pipefail
           python make_video.py check "$EP_NAME" 2>&1 | tee "bounce/clips/$EP_NAME/check.log"
+          python - <<'PY'
+          import re, sys, pathlib, os
+          p = pathlib.Path("bounce/clips") / os.environ["EP_NAME"] / "check.log"
+          s = p.read_text(errors="replace")
+          m = re.search(r"(\\d+) problem\\(s\\)", s)
+          if not m:
+              sys.exit("CHECK FAILED: no problem-count summary found")
+          n = int(m.group(1))
+          if n:
+              sys.exit(f"CHECK FAILED: {n} staging/camera/picture issue(s); final render blocked")
+          print("CHECK PASSED: zero staging/camera/picture issues")
+          PY
 
       - name: Render low-resolution preview and frame QC
-        run: python make_video.py preview "$EP_NAME"
+        run: |
+          python make_video.py preview "$EP_NAME"
+          python - <<'PY'
+          import re, sys, pathlib, os, subprocess
+          p = pathlib.Path("bounce/clips") / os.environ["EP_NAME"]
+          r = subprocess.run([sys.executable, "bounce/tools/frame_qc.py", str(p)], capture_output=True, text=True)
+          print(r.stdout)
+          if r.returncode:
+              print(r.stderr)
+              sys.exit(r.returncode)
+          m = re.search(r"(\\d+) empty-frame problem\\(s\\)", r.stdout)
+          if not m or int(m.group(1)):
+              sys.exit("PREVIEW QC FAILED: empty-frame issues; final render blocked")
+          print("PREVIEW QC PASSED")
+          PY
 
       - name: Render final vertical episode
         run: python make_video.py final "$EP_NAME" --jobs 2
