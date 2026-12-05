@@ -62,3 +62,15 @@ In Veyra, a city built around a fallen star, three teenagers awaken impossible p
 - Render a low-resolution preview first; inspect every scene and correct errors before final quality.
 - Verify no missing hero, no duplicate hero, no face hidden on key beats, no unmotivated floating props, no wrong power color, no unexplained outfit changes.
 - Render and upload each episode separately, then create a five-episode collection ZIP. Never pad missing story frames and call them finished animation; missing frames must be rerendered.
+
+
+## Character dialogue and voice continuity
+
+Every spoken line must use the voice assigned to its speaker; never read all dialogue in one narrator voice. Use a separate narrator voice for non-dialogue narration. Stable voice identities across all five episodes and future series:
+- Kai: youthful teen boy voice, energetic, expressive, medium pitch.
+- Steve: teen boy voice, slightly lower and warmer than Kai, confident and playful.
+- Mira: teen girl voice, clear, composed, bright medium pitch.
+- The Curator: adult masculine voice, low, calm, controlled, subtly eerie.
+- Narrator: neutral cinematic storyteller, distinct from all character voices.
+
+Dialogue must be explicitly speaker-tagged in the script or structured dialogue track so the voice renderer can select the right voice for every line. Preserve the speaker identity when the same character speaks again. Do not rely on quotation marks alone to infer who is speaking. Mix dialogue and narration into one synchronized soundtrack and generate accurate word timings for captions. Keep voice assignments fixed across episodes; do not randomly change voices between scenes. If a voice provider fails, use a consistent fallback voice per character, not one shared voice for everyone.
