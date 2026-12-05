@@ -2,6 +2,14 @@ name: Render The Shadow Rule — Cinematic Remaster (70 seconds)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - shadow-rule-character-duration-fix
+    paths:
+      - ".github/workflows/shadow-rule.yml"
+      - "bounce/clips/shadow_rule/script.txt"
+      - "bounce/clips/shadow_rule/plan.json"
+      - "tools/restyle_story_cast.py"
 
 permissions:
   contents: read
@@ -28,10 +36,14 @@ jobs:
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-      - name: Prepare Kai, Steve and Mia's film
+      - name: Install image-restyling dependencies
+        run: python -m pip install pillow numpy
+      - name: Build the custom Kai, Steve and Mira assets
+        run: python tools/restyle_story_cast.py
+      - name: Prepare Kai, Steve and Mira's film
         run: python make_video.py new shadow_rule --script bounce/clips/shadow_rule/script.txt
-      - name: Create narration and 70-second word timings
-        run: python make_video.py voice shadow_rule --target 70
+      - name: Create fresh narration and 70-second word timings
+        run: python make_video.py voice shadow_rule --target 70 --redo
       - name: Check scene staging
         run: python make_video.py check shadow_rule
       - name: Save prepared film inputs
@@ -72,6 +84,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+          python -m pip install pillow numpy
+          python tools/restyle_story_cast.py
           test -f settings.json || cp settings.example.json settings.json
           test -f keys.env || cp keys.example.env keys.env
       - name: Restore prepared story and narration
@@ -106,10 +120,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Town Story Engine dependencies
+      - name: Install assembly-only dependencies and default settings
         run: |
           python -m pip install --upgrade pip
-          python setup_check.py --fix
+          python -m pip install -r requirements.txt
+          test -f settings.json || cp settings.example.json settings.json
+          test -f keys.env || cp keys.example.env keys.env
       - name: Restore prepared story and narration
         uses: actions/download-artifact@v4
         with:
@@ -123,6 +139,21 @@ jobs:
           path: bounce/clips/shadow_rule/segs/
       - name: Assemble the complete 70-second film
         run: python bounce/tools/story_render.py bounce/clips/shadow_rule --only-post --res 1080x1920 --samples 24
+      - name: Verify exact vertical format and duration
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          meta = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration:stream=width,height", "-of", "json",
+              "bounce/clips/shadow_rule/out.mp4"
+          ]))
+          duration = float(meta["format"]["duration"])
+          video = next(s for s in meta["streams"] if "width" in s)
+          print(f"Duration: {duration:.2f}s; resolution: {video['width']}x{video['height']}")
+          assert 68.0 <= duration <= 72.0, f"Expected ~70 seconds, got {duration:.2f}s"
+          assert (video["width"], video["height"]) == (1080, 1920), "Expected 1080x1920 vertical export"
+          PY
       - name: Upload the finished MP4
         uses: actions/upload-artifact@v4
         with:
