@@ -5,8 +5,8 @@ on:
   push:
     branches: [series-null-crown]
     paths:
-      - "series/null_crown/**"
-      - ".github/workflows/null-crown.yml"
+      - "series/null_crown/episode_*/script.txt"
+      - "series/null_crown/episode_*/plan.json"
 
 permissions:
   contents: read
@@ -72,7 +72,7 @@ jobs:
           import re, sys, pathlib, os
           p = pathlib.Path("bounce/clips") / os.environ["EP_NAME"] / "check.log"
           s = p.read_text(errors="replace")
-          m = re.search(r"(\\d+) problem\\(s\\)", s)
+          m = re.search(r"(\d+) problem\(s\)", s)
           if not m:
               sys.exit("CHECK FAILED: no problem-count summary found")
           n = int(m.group(1))
@@ -92,7 +92,7 @@ jobs:
           if r.returncode:
               print(r.stderr)
               sys.exit(r.returncode)
-          m = re.search(r"(\\d+) empty-frame problem\\(s\\)", r.stdout)
+          m = re.search(r"(\d+) empty-frame problem\(s\)", r.stdout)
           if not m or int(m.group(1)):
               sys.exit("PREVIEW QC FAILED: empty-frame issues; final render blocked")
           print("PREVIEW QC PASSED")
