@@ -14,7 +14,7 @@ In Veyra, a city built around a fallen star, three teenagers awaken impossible p
 
 ### Official reference-image designs — locked for all five episodes and future series
 
-The three user-uploaded reference images are the visual source of truth. Recreate these exact Roblox-style designs as 3D models; do not reinterpret, recolor, simplify into generic avatars, or substitute older proxy characters. Preserve complexion, hair silhouette, face expression style, clothing, shoes and accessories. The reference images show front three-quarter/full-body views; unseen back/side details should be conservatively inferred from the visible design, not invented as new costume elements.
+The approved glossy 3D lineup master reference is the visual source of truth for all five episodes: https://d2ol7oe51mr4n9.cloudfront.net/user_3MueWyDjO2XCBSJqyhNBIboNwzY/bf1b1191-4b78-441f-98ea-2a7330a88090.png. Recreate these exact Roblox-style designs as canonical textured, rigged 3D models; do not reinterpret, recolor, simplify into generic avatars, or substitute older proxy characters. The earlier rough 3D Jutsu Revision 2 meshes are not approved as final models. See CHARACTER_REFERENCE_LOCK.md for the complete visual lock and asset status. Preserve complexion, hair silhouette, face expression style, clothing, shoes and accessories. The reference images show front three-quarter/full-body views; unseen back/side details should be conservatively inferred from the visible design, not invented as new costume elements.
 
 #### KAI — black hoodie with cyan B
 - Boy with light warm peach skin complexion; square/blocky Roblox head and hands.
