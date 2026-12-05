@@ -28,6 +28,15 @@
       "do": [
         {
           "who": "kai",
+          "do": "run",
+          "to": [
+            -6,
+            0
+          ],
+          "at": "w0"
+        },
+        {
+          "who": "kai",
           "do": "face",
           "face": "shock",
           "at": 0
