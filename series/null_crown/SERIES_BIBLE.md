@@ -9,6 +9,8 @@
 In Veyra, a city built around a fallen star, three teenagers awaken impossible powers after the clocktower strikes thirteen. Each power can stop a different kind of disaster—but every use erases one small memory. A masked hunter is collecting their lost memories to unlock the Null Crown, a seal holding something ancient beneath the city.
 
 ## Main cast — visual continuity lock
+
+**Series-only power rule:** Blinkback, Stormforge and Gravity Weave belong exclusively to *The Null Crown*. They must not carry into future series. Each new series gets a fresh cast, power system, visual effects and lore.
 These are the only three protagonists. Keep their faces, hair, outfits, body proportions, colors and signature effects identical in every episode. Never duplicate a protagonist in a shot.
 
 ### 1. KAI VALE — boy, 15
