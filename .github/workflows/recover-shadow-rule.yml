@@ -1,0 +1,150 @@
+name: Recover The Shadow Rule — Assemble Existing Frames
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Completed rendering run ID to reuse (no scene rerender)"
+        required: true
+        default: "47478788069"
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  assemble-and-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg zip
+          python --version
+          ffmpeg -version | head -n 1
+
+      - name: Install assembly dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          test -f settings.json || cp settings.example.json settings.json
+          test -f keys.env || cp keys.example.env keys.env
+
+      - name: Download the three already-rendered scene batches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          mkdir -p bounce/clips/shadow_rule/segs
+          for batch in 1 2 3; do
+            gh run download "$SOURCE_RUN_ID" --repo "$GH_REPO" \
+              --name "shadow-scenes-batch-$batch" \
+              --dir "recovery-batch-$batch"
+            cp -a "recovery-batch-$batch/." bounce/clips/shadow_rule/segs/
+          done
+
+      - name: Download prepared story, narration and timings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          gh run download "$SOURCE_RUN_ID" --repo "$GH_REPO" \
+            --name shadow-prepared --dir recovery-prepared
+          cp -a recovery-prepared/. bounce/clips/shadow_rule/
+
+      - name: Confirm real frame files are present
+        run: |
+          COUNT=$(find bounce/clips/shadow_rule/segs -type f -iname '*.png' | wc -l)
+          echo "Recovered PNG frames: $COUNT"
+          test "$COUNT" -gt 0
+
+      - name: Assemble the existing frames into the vertical MP4
+        run: |
+          python bounce/tools/story_render.py bounce/clips/shadow_rule --only-post --res 1080x1920 --samples 24
+
+      - name: Verify MP4 duration and resolution
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          path = "bounce/clips/shadow_rule/out.mp4"
+          meta = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration:stream=width,height", "-of", "json", path
+          ]))
+          duration = float(meta["format"]["duration"])
+          video = next(s for s in meta["streams"] if "width" in s)
+          print(f"Duration: {duration:.2f}s; resolution: {video['width']}x{video['height']}")
+          assert 68.0 <= duration <= 72.0, f"Expected about 70 seconds, got {duration:.2f}s"
+          assert (video["width"], video["height"]) == (1080, 1920), "Expected 1080x1920"
+          PY
+
+      - name: Upload the finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-shadow-rule-70sec
+          path: bounce/clips/shadow_rule/out.mp4
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build a ZIP of every actual rendered PNG frame
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, zipfile
+
+          root = Path("bounce/clips/shadow_rule")
+          segs = root / "segs"
+          package = Path("frame-package")
+          frames_dir = package / "frames"
+          audio_dir = package / "audio"
+          frames_dir.mkdir(parents=True, exist_ok=True)
+          audio_dir.mkdir(parents=True, exist_ok=True)
+
+          pngs = sorted(p for p in segs.rglob("*") if p.is_file() and p.suffix.lower() == ".png")
+          if not pngs:
+              raise SystemExit("No PNG frames found; refusing to create an empty ZIP.")
+
+          for index, source in enumerate(pngs, 1):
+              shutil.copy2(source, frames_dir / f"frame_{index:06d}.png")
+
+          audio_exts = {".wav", ".mp3", ".ogg", ".m4a", ".aac", ".flac"}
+          audio_files = sorted(p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in audio_exts and "segs" not in p.parts)
+          for source in audio_files:
+              shutil.copy2(source, audio_dir / source.name)
+
+          plan = root / "plan.json"
+          if plan.exists():
+              shutil.copy2(plan, package / "scene_manifest.json")
+
+          (package / "README.txt").write_text(
+              "THE SHADOW RULE — rendered frame package\n"
+              f"PNG frame count: {len(pngs)}\n"
+              "Frame rate used by the render pipeline: 24 FPS\n"
+              "Frames are the actual PNG outputs from the Town Story Engine render batches.\n"
+              "Frames are numbered in sorted source-path order. Audio files and the scene plan are included when present.\n",
+              encoding="utf-8"
+          )
+
+          archive = Path("THE_SHADOW_RULE_FRAMES.zip")
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_STORED, allowZip64=True) as zf:
+              for file in sorted(package.rglob("*")):
+                  if file.is_file():
+                      zf.write(file, file.relative_to(package).as_posix())
+
+          print(f"Created {archive} with {len(pngs)} actual PNG frames.")
+          print(f"ZIP size: {archive.stat().st_size} bytes")
+          PY
+
+      - name: Upload the complete frame ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE_SHADOW_RULE_FRAMES
+          path: THE_SHADOW_RULE_FRAMES.zip
+          if-no-files-found: error
+          retention-days: 14
