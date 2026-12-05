@@ -1,0 +1,2214 @@
+{
+  "cast": {
+    "kai": "kai",
+    "steve": "theo",
+    "mira": "mia"
+  },
+  "beats": [
+    {
+      "text": "The star-eater woke beneath Veyra.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Its eye filled the sky.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Buildings lifted from the ground.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Every memory vial shattered, and forgotten voices screamed through the streets.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The Curator stood beneath the Null Crown, trying to control the creature.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "But the crown was no longer listening.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Steve ripped the black chains from his arms.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "He pulled every metal beam in the chamber into one giant lightning conductor.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Blue-white electricity filled the tunnel.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Mira wrapped violet ribbons around the floating pieces of the city, holding them in place.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "For the first time, her gravity threads reached a living creature.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "She caught the Curator before he fell into the open star door.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Kai looked at the crown.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "He could blink back three seconds.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "But every use took a memory.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "He had almost nothing left.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Steve shouted, \"We need a plan!",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\" Mira pointed at the three symbols carved into the floor.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\"The clock, the storm and the thread.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "We don't wear the crown.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "We rebuild the seal.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\" Kai ran toward the star door.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Steve sent lightning through the metal chains.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Mira pulled the chains into a perfect circle with her violet ribbons.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Kai blinked backward one final time—not to escape, but to place the last chain exactly where it needed to be.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The three powers collided.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Amber sparks.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Blue lightning.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Violet light.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "A new star-shaped seal formed around the eye.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The creature roared, then vanished behind the door.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The city fell gently back into place.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The Curator collapsed.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "He looked at the empty vial in his hand and finally remembered his daughter's laugh.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Kai looked at Steve and Mira.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\"I know I forgot something important.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\" Steve smiled.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\"You forgot my name.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "It's Steve.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The handsome one.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\" Mira rolled her eyes.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "For the first time, the clocktower struck twelve.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "The three heroes walked into the sunrise.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "Then Kai noticed a new glass vial on the ground.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "It contained a memory none of them had lost.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "A little girl stood inside it, looking straight at the camera.",
+      "set": "baseplate_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "She whispered: \"The first seal was only practice.",
+      "set": "school_hall_night",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "\" Behind her, five stars went dark.",
+      "set": "park",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    },
+    {
+      "text": "And somewhere beneath Veyra, something began to laugh.",
+      "set": "school_front",
+      "place": {
+        "kai": [
+          -3,
+          0,
+          20
+        ],
+        "steve": [
+          0,
+          0,
+          0
+        ],
+        "mira": [
+          3,
+          0,
+          -20
+        ]
+      },
+      "do": [
+        {
+          "who": "kai",
+          "do": "face",
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "steve",
+          "do": "face",
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        }
+      ],
+      "life": [
+        2,
+        1
+      ]
+    }
+  ]
+}
