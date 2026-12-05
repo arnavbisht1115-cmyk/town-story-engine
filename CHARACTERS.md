@@ -96,3 +96,10 @@ The user's three uploaded full-body images define the exact 3D appearance of the
 - **Steve:** warm light peach complexion; tousled medium-brown hair; cheerful open smile; bright royal-blue zip hoodie over darker blue shirt; dark trousers; blue-and-white sneakers.
 
 These uploaded images override any older placeholder/proxy appearance notes, avatar recipes or series-bible descriptions. Do not use Kai's previous teal hair/amber stripe, Steve's previous copper curls/gauntlet, or Mira's previous purple bob/lilac jacket. Preserve the reference look exactly; only facial animation and story-specific VFX may change.
+
+
+## Approved 3D master reference — THE NULL CROWN
+
+The user explicitly approved this exact glossy 3D lineup as the target appearance for Kai, Mira and Steve in all five episodes: https://d2ol7oe51mr4n9.cloudfront.net/user_3MueWyDjO2XCBSJqyhNBIboNwzY/bf1b1191-4b78-441f-98ea-2a7330a88090.png
+
+Use the same canonical models throughout the series. The earlier rough 3D Jutsu Revision 2 meshes are not approved final assets. See `series/null_crown/CHARACTER_REFERENCE_LOCK.md` for exact appearance and integration requirements. Do not launch final episode renders while the plans still point to proxy avatars.
