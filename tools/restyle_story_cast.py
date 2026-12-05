@@ -80,6 +80,14 @@ def kai():
         hue=0, saturation=18,
         value_fn=lambda v: 22 + v.astype(np.float32) * 0.22,
     )
+    # Match Kai's fair skin from the approved reference while preserving facial detail.
+    for skin_path in (body, dst / "face.png"):
+        recolor_hsv(
+            skin_path,
+            lambda h, sat, v: (h >= 8) & (h <= 30) & (sat > 55) & (v > 35),
+            hue=20, saturation=95,
+            value_fn=lambda v: 35 + v.astype(np.float32) * 1.38,
+        )
     im = Image.open(body).convert("RGBA")
     d = ImageDraw.Draw(im)
     x0, y0, x1, y1 = front_rect(data["parts"]["Torso"], im.size)
@@ -135,14 +143,16 @@ def mira():
     x0, y0, x1, y1 = torso
     # Blue heart pendant and a fine chain on the front of the white top.
     cx = (x0 + x1) // 2
-    heart(d, cx, y0 + (y1-y0)//3, max(5, (x1-x0)//28), (35, 145, 245, 255), (15, 70, 150, 255))
-    d.line([(cx, y0 + 8), (cx, y0 + (y1-y0)//3 - 10)], fill=(180, 205, 225, 255), width=3)
-    # Small heart details on the pink lower garment.
+    pendant_y = y0 + (y1-y0)//2
+    heart(d, cx, pendant_y, max(9, (x1-x0)//18), (35, 145, 245, 255), (15, 70, 150, 255))
+    d.line([(cx, y0 + 8), (cx, pendant_y - 16)], fill=(180, 205, 225, 255), width=4)
+    # Larger white heart details on the pink lower garment.
     for part_name in ("Left Leg", "Right Leg"):
         rect = front_rect(data["parts"][part_name], im.size)
         lx0, ly0, lx1, ly1 = rect
-        heart(d, (lx0+lx1)//2, (ly0+ly1)//2, max(4, (lx1-lx0)//20),
-              (255, 235, 245, 255), (220, 90, 150, 255))
+        for frac in (0.30, 0.70):
+            heart(d, int(lx0 + (lx1-lx0)*frac), (ly0+ly1)//2, max(8, (lx1-lx0)//12),
+                  (255, 245, 250, 255), (220, 90, 150, 255))
     im.save(body)
 
     # Add a small pink bow at the top-centre UV area of Nora's hair accessory.
@@ -151,8 +161,8 @@ def mira():
         if not tex.exists() or not acc.get("uvs") or not acc.get("verts"):
             continue
         verts, uvs = acc["verts"], acc["uvs"]
-        top = max(v[1] for v in verts)
-        ids = [i for i, v in enumerate(verts) if v[1] >= top - 0.08]
+        # Aim at the upper-front hair surface, not the back of the head.
+        ids = [i for i, vert in enumerate(verts) if vert[1] > 0.8 and vert[2] > 0.2]
         if not ids:
             continue
         u = sum(uvs[i][0] for i in ids) / len(ids)
@@ -162,7 +172,7 @@ def mira():
         bd = ImageDraw.Draw(hair)
         pink = (255, 105, 175, 255)
         dark = (150, 45, 105, 255)
-        r = max(8, hair.width // 30)
+        r = max(14, hair.width // 22)
         bd.ellipse((bx-2*r, by-r, bx, by+r), fill=pink, outline=dark, width=3)
         bd.ellipse((bx, by-r, bx+2*r, by+r), fill=pink, outline=dark, width=3)
         bd.ellipse((bx-r//2, by-r//2, bx+r//2, by+r//2), fill=(255, 190, 220, 255), outline=dark, width=2)
