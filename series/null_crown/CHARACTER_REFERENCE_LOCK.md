@@ -44,3 +44,29 @@ This exact glossy 3D lineup image is the authoritative appearance target. It sup
 - Actual per-character GLB generation is pending: connected Higgsfield workspace reports no available credits.
 - No final rigged GLBs have been generated or integrated into the five-episode render pipeline yet.
 - Current episode plans still contain old proxy avatar mappings; keep final rendering blocked until those mappings are replaced.
+
+
+## Explicit Steve and Mira design update — 2026-12-05
+
+The newly supplied master sheet includes front, side and rear turnaround views. These views are authoritative; preserve the same silhouette and outfit from every camera angle. Do not infer new accessories or costume changes.
+
+### Steve — approved final appearance
+- Complexion: warm light-peach skin, matching the master sheet; keep head, hands and any visible skin consistent.
+- Hair: tousled, layered medium chestnut-brown hair, full volume with swept fringe; side and rear silhouette must match the turnaround panels.
+- Face: cheerful Roblox face with dark brows/eyes and a broad open smile. Expression may animate, but the base identity remains the same.
+- Top: saturated royal/bright-blue hooded zip jacket, visible hood, front zipper, drawstrings and pocket/panel seams; darker blue shirt underneath.
+- Bottom: dark navy/near-black straight Roblox trousers.
+- Shoes: blue-and-white sneakers with pale soles.
+- No vest, orange straps, gauntlet, copper-red curls, alternate shirt, or different complexion.
+
+### Mira — approved final appearance
+- Complexion: warm light-peach skin, matching the master sheet; keep head, arms and legs consistent.
+- Hair: very long, thick, flowing chestnut-brown waves extending well past the waist; center part; small pink bow on the left side. Preserve the rear hair mass and length in back shots.
+- Face: cheerful closed-eye smile with lashes, rosy cheeks and open smiling mouth; animate expression without changing identity.
+- Top/accessories: fitted white sleeveless top; fine silver necklace with a vivid blue pendant; small pink hair bow.
+- Skirt: bright pink pleated skirt with repeated small white heart motifs, visible around the full circumference.
+- Legs/shoes: white thigh-high socks and pink-and-white sneakers with pink details and pale soles.
+- No purple bob, lilac jacket, trousers, bracelets, removed necklace, missing bow, or altered heart pattern.
+
+### Episode integration rule
+The same canonical Steve and Mira models must be reused in episodes 1–5, including their profile and rear appearances when the camera changes. The current plan files still map Steve to the legacy `theo` proxy and Mira to `mia`; those mappings are not approved final models. Do not claim the visual update is complete in rendered episodes until rigged, textured assets replace those proxies and pass a camera-angle test.
