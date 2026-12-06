@@ -15,3 +15,5 @@ them final character designs.
 
 Each matrix job uploads its own `bloxora-<episode>-70s-mp4` artifact containing
 `episode_70s.mp4`, the staged plan and timing data, and render contact sheets.
+
+Renderer compatibility patch: the scene renderer now selects Blender 4.2+'s EEVEE_NEXT engine identifier. The workflow was retriggered after this fix.
