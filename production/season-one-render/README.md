@@ -16,3 +16,5 @@ approved as exact matches to the user's reference sheet.
 
 Each matrix job uploads its own `bloxora-<episode>-70s-mp4` artifact containing
 `episode_70s.mp4`, the staged plan and timing data, and render contact sheets.
+
+Blender setup note: the render workflow uses the Blender 4.2 setup action with mirror fallback, because the direct official archive endpoint returned HTTP 403 on a GitHub-hosted runner. The production trigger was refreshed after that fix.
