@@ -56,7 +56,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
 
       - name: Install the engine's Python dependencies
         run: |
@@ -109,7 +108,7 @@ jobs:
             bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4
             bounce/clips/season1_${{ matrix.id }}/plan.json
             bounce/clips/season1_${{ matrix.id }}/timings.json
-            bounce/clips/season1_${{ matrix.id }}/sheets/
+            bounce/clips/season1_${{ matrix.id }}/sheet_*.jpg
             season1-check.log
           if-no-files-found: warn
           retention-days: 30
