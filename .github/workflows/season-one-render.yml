@@ -45,12 +45,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg xz-utils libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6 libx11-6 libxxf86vm1
-          curl -L --retry 3 --fail https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz -o /tmp/blender.tar.xz
-          sudo mkdir -p /opt/blender
-          sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
-          echo "/opt/blender" >> "$GITHUB_PATH"
-          export PATH="/opt/blender:$PATH"
-          blender --version
+      - name: Install Blender 4.2 from a resilient mirror
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: "4.2"
+
+      - name: Verify Blender
+        run: blender --version
 
       - name: Set up Python
         uses: actions/setup-python@v5
