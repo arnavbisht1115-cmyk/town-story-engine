@@ -6,11 +6,14 @@ on:
       - experiments/blockrig-10s-test
     paths:
       - "bounce/clips/queue/season_01/**"
-      - ".github/workflows/season-one-prep.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: bloxora-season-one-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   prepare-episodes:
@@ -34,10 +37,22 @@ jobs:
           sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
           python -m pip install --upgrade pip
           python setup_check.py --fix
-      - name: Prepare episode script and voice
+      - name: Prepare episode script, character aliases and voice
         run: |
-          python make_video.py new season1_${{ matrix.id }} --script bounce/clips/queue/season_01/${{ matrix.id }}/script.txt
-          python make_video.py voice season1_${{ matrix.id }} --target 65
+          EP="season1_${{ matrix.id }}"
+          python make_video.py new "$EP" --script "bounce/clips/queue/season_01/${{ matrix.id }}/script.txt"
+          python - "$EP" <<'PY'
+          import json, sys
+          from pathlib import Path
+          plan = Path("bounce/clips") / sys.argv[1] / "plan.json"
+          data = json.loads(plan.read_text())
+          data["cast"] = {"kai": "kai", "steve": "jax", "mira": "mia"}
+          for beat in data["beats"]:
+              beat["set"] = "school_front"
+              beat["place"] = {"kai": [-4, 0.5, -22], "steve": [0, 0.5, 22], "mira": [4, 0.5, -22]}
+          plan.write_text(json.dumps(data, indent=2))
+          PY
+          python make_video.py voice "$EP" --target 65
       - name: Upload prepared episode inputs
         if: always()
         uses: actions/upload-artifact@v4
