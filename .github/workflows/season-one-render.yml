@@ -5,7 +5,6 @@ on:
     branches:
       - experiments/blockrig-10s-test
     paths:
-      - "production/season-one-render/**"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +39,7 @@ jobs:
       - name: Check out the project
         uses: actions/checkout@v4
 
-      - name: Install Blender 4.2.5 and render dependencies
+      - name: Install render dependencies
         shell: bash
         run: |
           sudo apt-get update
