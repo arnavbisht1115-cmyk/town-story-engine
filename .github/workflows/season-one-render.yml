@@ -49,6 +49,7 @@ jobs:
           sudo mkdir -p /opt/blender
           sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           echo "/opt/blender" >> "$GITHUB_PATH"
+          export PATH="/opt/blender:$PATH"
           blender --version
 
       - name: Set up Python
