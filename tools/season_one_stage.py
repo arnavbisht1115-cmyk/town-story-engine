@@ -17,7 +17,7 @@ import plan_story
 FPS, SEGMENTS, frames_of, build = plan_story.load(os.path.dirname(os.path.abspath(__file__)))
 '''
 
-CAST = {"kai": "kai", "steve": "jax", "mira": "mia"}
+CAST = {"kai": "remy", "steve": "jax", "mira": "nora"}
 POSITIONS = {"kai": [-4.2, 0.0, 0], "steve": [0.0, 0.0, 0], "mira": [4.2, 0.0, 0]}
 
 def choose_set(line):
