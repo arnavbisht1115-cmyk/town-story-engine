@@ -1,0 +1,48 @@
+name: BLOXORA Season One — five episode preparation
+
+on:
+  push:
+    branches:
+      - experiments/blockrig-10s-test
+    paths:
+      - "bounce/clips/queue/season_01/**"
+      - ".github/workflows/season-one-prep.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-episodes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 01_the_last_door
+          - id: 02_the_frozen_minute
+          - id: 03_the_copycat_friend
+          - id: 04_the_player_in_the_wall
+          - id: 05_the_last_server
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+      - name: Install engine dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6
+          python -m pip install --upgrade pip
+          python setup_check.py --fix
+      - name: Prepare episode script and voice
+        run: |
+          python make_video.py new season1_${{ matrix.id }} --script bounce/clips/queue/season_01/${{ matrix.id }}/script.txt
+          python make_video.py voice season1_${{ matrix.id }} --target 65
+      - name: Upload prepared episode inputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: season1-${{ matrix.id }}-prepared
+          path: bounce/clips/season1_${{ matrix.id }}/
+          if-no-files-found: warn
+          retention-days: 14
