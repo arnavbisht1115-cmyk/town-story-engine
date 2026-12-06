@@ -1,0 +1,114 @@
+name: BLOXORA Season One — render five 70-second MP4s
+
+on:
+  push:
+    branches:
+      - experiments/blockrig-10s-test
+    paths:
+      - "production/season-one-render/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bloxora-season-one-render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-episode:
+    name: Render ${{ matrix.title }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - id: 01_the_last_door
+            title: "01 — The Last Door"
+          - id: 02_the_frozen_minute
+            title: "02 — The Frozen Minute"
+          - id: 03_the_copycat_friend
+            title: "03 — The Copycat Friend"
+          - id: 04_the_player_in_the_wall
+            title: "04 — The Player in the Wall"
+          - id: 05_the_last_server
+            title: "05 — The Last Server"
+
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Install Blender 4.2.5 and render dependencies
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xz-utils libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6 libx11-6 libxxf86vm1
+          curl -L --retry 3 --fail https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          sudo mkdir -p /opt/blender
+          sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          echo "/opt/blender" >> "$GITHUB_PATH"
+          blender --version
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install the engine's Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python setup_check.py --fix
+
+      - name: Stage this episode with the bundled Roblox cast
+        run: |
+          python tools/season_one_stage.py \
+            --source "bounce/clips/queue/season_01/${{ matrix.id }}/script.txt" \
+            --clip "season1_${{ matrix.id }}"
+
+      - name: Generate narration and word timings for 70 seconds
+        run: python make_video.py voice "season1_${{ matrix.id }}" --target 70
+
+      - name: Check staging and character visibility
+        continue-on-error: true
+        run: |
+          python make_video.py check "season1_${{ matrix.id }}" 2>&1 | tee "season1-check.log"
+
+      - name: Render the full vertical 1080x1920 episode
+        run: python make_video.py final "season1_${{ matrix.id }}" --jobs 2
+
+      - name: Normalize MP4 to exactly 70 seconds
+        shell: bash
+        run: |
+          CLIP="bounce/clips/season1_${{ matrix.id }}"
+          test -s "$CLIP/out.mp4"
+          ffmpeg -hide_banner -loglevel error -y -i "$CLIP/out.mp4" \
+            -vf "tpad=stop_mode=clone:stop_duration=2" \
+            -af "apad=pad_dur=2" -t 70 \
+            -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p \
+            -c:a aac -b:a 192k -movflags +faststart \
+            "$CLIP/episode_70s.mp4"
+          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$CLIP/episode_70s.mp4")
+          python - "$DURATION" <<'PY'
+          import sys
+          duration = float(sys.argv[1])
+          if abs(duration - 70.0) > 0.08:
+              raise SystemExit(f"Expected 70.00 seconds, got {duration:.3f}")
+          print(f"Verified MP4 duration: {duration:.3f}s")
+          PY
+
+      - name: Upload this episode MP4 and its QC files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloxora-${{ matrix.id }}-70s-mp4
+          path: |
+            bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4
+            bounce/clips/season1_${{ matrix.id }}/plan.json
+            bounce/clips/season1_${{ matrix.id }}/timings.json
+            bounce/clips/season1_${{ matrix.id }}/sheets/
+            season1-check.log
+          if-no-files-found: warn
+          retention-days: 30
