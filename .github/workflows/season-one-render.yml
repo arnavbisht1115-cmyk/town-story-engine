@@ -81,8 +81,12 @@ jobs:
         run: |
           python make_video.py check "season1_${{ matrix.id }}" 2>&1 | tee "season1-check.log"
 
-      - name: Render the full vertical 1080x1920 episode
-        run: python make_video.py final "season1_${{ matrix.id }}" --jobs 2
+      - name: Render with bounded automatic resource repair
+        run: |
+          python tools/season_one_render.py \
+            --clip "season1_${{ matrix.id }}" \
+            --jobs 2 \
+            --fallback-jobs 1
 
       - name: Normalize MP4 to exactly 70 seconds
         shell: bash
