@@ -9,6 +9,7 @@ on:
       - "production/season-one-render/**"
       - "bounce/render/blender_render.py"
       - "tools/season_one_stage.py"
+      - "tools/season_one_render.py"
       - "bounce/clips/queue/season_01/**"
   workflow_dispatch:
 
