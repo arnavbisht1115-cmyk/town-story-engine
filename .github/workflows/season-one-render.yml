@@ -48,7 +48,8 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg xz-utils libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6 libx11-6 libxxf86vm1
+          sudo apt-get install -y ffmpeg xz-utils libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6 libx11-6
+
       - name: Install Blender 4.2 from a resilient mirror
         uses: bradyajohnston/setup-blender@v5
         with:
@@ -77,7 +78,6 @@ jobs:
         run: python make_video.py voice "season1_${{ matrix.id }}" --target 70
 
       - name: Check staging and character visibility
-        continue-on-error: true
         run: |
           python make_video.py check "season1_${{ matrix.id }}" 2>&1 | tee "season1-check.log"
 
@@ -87,6 +87,7 @@ jobs:
       - name: Normalize MP4 to exactly 70 seconds
         shell: bash
         run: |
+          set -euo pipefail
           CLIP="bounce/clips/season1_${{ matrix.id }}"
           test -s "$CLIP/out.mp4"
           ffmpeg -hide_banner -loglevel error -y -i "$CLIP/out.mp4" \
@@ -95,7 +96,19 @@ jobs:
             -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p \
             -c:a aac -b:a 192k -movflags +faststart \
             "$CLIP/episode_70s.mp4"
-          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$CLIP/episode_70s.mp4")
+
+      - name: Validate playable 70-second vertical MP4
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4"
+          test -s "$FILE"
+          BYTES=$(stat -c%s "$FILE")
+          if [ "$BYTES" -lt 100000 ]; then
+            echo "MP4 is suspiciously small: ${BYTES} bytes"
+            exit 1
+          fi
+          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$FILE")
           python - "$DURATION" <<'PY'
           import sys
           duration = float(sys.argv[1])
@@ -103,17 +116,32 @@ jobs:
               raise SystemExit(f"Expected 70.00 seconds, got {duration:.3f}")
           print(f"Verified MP4 duration: {duration:.3f}s")
           PY
+          DIMENSIONS=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$FILE")
+          if [ "$DIMENSIONS" != "1080x1920" ]; then
+            echo "Expected 1080x1920 video, got $DIMENSIONS"
+            exit 1
+          fi
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$FILE" | grep -q .
+          echo "Validated $FILE ($BYTES bytes, $DIMENSIONS)"
 
-      - name: Upload this episode MP4 and its QC files
-        if: always()
+      - name: Upload validated MP4
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: bloxora-${{ matrix.id }}-70s-mp4
+          path: bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload diagnostics (never label these as videos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloxora-${{ matrix.id }}-qc
           path: |
-            bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4
             bounce/clips/season1_${{ matrix.id }}/plan.json
             bounce/clips/season1_${{ matrix.id }}/timings.json
             bounce/clips/season1_${{ matrix.id }}/sheet_*.jpg
             season1-check.log
-          if-no-files-found: warn
-          retention-days: 30
+          if-no-files-found: ignore
+          retention-days: 14
