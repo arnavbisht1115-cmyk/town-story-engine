@@ -24,8 +24,8 @@ jobs:
         with:
           script: |
             const run = context.payload.workflow_run;
-            core.notice(`Render run ${run.id} failed on attempt ${run.run_attempt}; starting one bounded full retry.`);
-            await github.rest.actions.reRunWorkflowRun({
+            core.notice(`Render run ${run.id} failed on attempt ${run.run_attempt}; retrying failed episode jobs only (one bounded retry).`);
+            await github.rest.actions.reRunFailedJobs({
               owner: context.repo.owner,
               repo: context.repo.repo,
               run_id: run.id
