@@ -3,7 +3,7 @@ name: BLOXORA Season One — render five 70-second MP4s
 on:
   push:
     branches:
-      - experiments/blockrig-10s-test
+      - render-pilot-lowcost
     paths:
       - ".github/workflows/season-one-render.yml"
       - "production/season-one-render/**"
@@ -22,25 +22,9 @@ concurrency:
 
 jobs:
   render-episode:
-    name: Render ${{ matrix.title }}
+    name: Render pilot — The Last Door
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        include:
-          - id: 01_the_last_door
-            title: "01 — The Last Door"
-          - id: 02_the_frozen_minute
-            title: "02 — The Frozen Minute"
-          - id: 03_the_copycat_friend
-            title: "03 — The Copycat Friend"
-          - id: 04_the_player_in_the_wall
-            title: "04 — The Player in the Wall"
-          - id: 05_the_last_server
-            title: "05 — The Last Server"
-
+    timeout-minutes: 90
     steps:
       - name: Check out the project
         uses: actions/checkout@v4
@@ -69,31 +53,33 @@ jobs:
           python -m pip install --upgrade pip
           python setup_check.py --fix
 
-      - name: Stage this episode with the bundled Roblox cast
+      - name: Stage pilot episode with the bundled Roblox cast
         run: |
           python tools/season_one_stage.py \
-            --source "bounce/clips/queue/season_01/${{ matrix.id }}/script.txt" \
-            --clip "season1_${{ matrix.id }}"
+            --source "bounce/clips/queue/season_01/01_the_last_door/script.txt" \
+            --clip "season1_01_the_last_door"
 
       - name: Generate narration and word timings for 70 seconds
-        run: python make_video.py voice "season1_${{ matrix.id }}" --target 70
+        run: python make_video.py voice "season1_01_the_last_door" --target 70
 
       - name: Check staging and character visibility
         run: |
-          python make_video.py check "season1_${{ matrix.id }}" 2>&1 | tee "season1-check.log"
+          python make_video.py check "season1_01_the_last_door" 2>&1 | tee "season1-check.log"
 
-      - name: Render with bounded automatic resource repair
+      - name: Render pilot at full resolution with preview lighting
         run: |
           python tools/season_one_render.py \
-            --clip "season1_${{ matrix.id }}" \
-            --jobs 2 \
-            --fallback-jobs 1
+            --clip "season1_01_the_last_door" \
+            --res 1080x1920 \
+            --samples 8 \
+            --quality preview \
+            --jobs 1
 
       - name: Normalize MP4 to exactly 70 seconds
         shell: bash
         run: |
           set -euo pipefail
-          CLIP="bounce/clips/season1_${{ matrix.id }}"
+          CLIP="bounce/clips/season1_01_the_last_door"
           test -s "$CLIP/out.mp4"
           ffmpeg -hide_banner -loglevel error -y -i "$CLIP/out.mp4" \
             -vf "tpad=stop_mode=clone:stop_duration=2" \
@@ -106,7 +92,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          FILE="bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4"
+          FILE="bounce/clips/season1_01_the_last_door/episode_70s.mp4"
           test -s "$FILE"
           BYTES=$(stat -c%s "$FILE")
           if [ "$BYTES" -lt 100000 ]; then
@@ -133,8 +119,8 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: bloxora-${{ matrix.id }}-70s-mp4
-          path: bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4
+          name: bloxora-pilot-last-door-70s-mp4
+          path: bounce/clips/season1_01_the_last_door/episode_70s.mp4
           if-no-files-found: error
           retention-days: 30
 
@@ -142,11 +128,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bloxora-${{ matrix.id }}-qc
+          name: bloxora-pilot-last-door-qc
           path: |
-            bounce/clips/season1_${{ matrix.id }}/plan.json
-            bounce/clips/season1_${{ matrix.id }}/timings.json
-            bounce/clips/season1_${{ matrix.id }}/sheet_*.jpg
+            bounce/clips/season1_01_the_last_door/plan.json
+            bounce/clips/season1_01_the_last_door/timings.json
+            bounce/clips/season1_01_the_last_door/sheet_*.jpg
             season1-check.log
           if-no-files-found: ignore
           retention-days: 14
