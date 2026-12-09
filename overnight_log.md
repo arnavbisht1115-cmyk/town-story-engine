@@ -20,7 +20,7 @@ Produce five genuine 70-second, vertical Roblox-style 3D story Shorts:
 - Confirmed cast mapping in staging is Kai -> kai, Steve -> jax, Mira -> nora.
 - Updated `.github/workflows/season-one-render.yml` to process all five episodes using a two-job maximum, one segment render at a time, 540x960 preview rendering at 4 samples, and Lanczos upscale to 1080x1920. Each episode is normalized to 70 seconds and validated for file size, duration, dimensions, and both audio/video streams before it is uploaded.
 - Workflow change committed to `render-pilot-lowcost`: `8530b6c3161c5e39e1ad58fab3545e74b2f145df`.
-- The workflow has a push trigger on this branch and the changed workflow path is included in its path filters, so the commit should automatically queue the five-episode run. This is not yet proof that the run started or completed; check Actions after this log is written.
+- Verified GitHub Actions run **#15**, run ID `48369299629`, was created from that push. At the first status check it was queued, with Episodes 1 and 2 in progress installing dependencies and Episodes 3–5 queued. This confirms the five-episode workflow actually started; it does not yet prove any MP4 has rendered.
 
 ## Failure analysis and self-fixes
 
