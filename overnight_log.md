@@ -52,3 +52,10 @@ Produce five genuine 70-second, vertical Roblox-style 3D story Shorts:
 3. Download and inspect each successful MP4/contact sheet before calling the season complete. Confirm exactly five MP4s, each 70 seconds, 1080x1920, playable with audio, and visually check no duplicate Kai, missing Steve, obscured Mira face, or unexplained random boxes.
 4. If 540x960 upscaled quality is not acceptable, the user must choose whether to accept longer native 1080x1920 rendering or use the lower-cost output.
 
+
+
+## Latest live check — 2026-12-09 18:04 UTC
+
+- Run #15 / ID `48369299629`: GitHub reports overall status `queued` (run page: https://github.com/arnavbisht1115-cmyk/town-story-engine/actions/runs/48369299629).
+- Job listing showed Episodes 1 and 2 had started and were installing system render dependencies; Episodes 3, 4, and 5 were queued. No step failures were reported at that check.
+- Artifact listing was empty. No MP4 is available yet; the run is not complete.
