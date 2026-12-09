@@ -1,4 +1,4 @@
-name: BLOXORA Season One — render five 70-second MP4s
+name: BLOXORA Season One — five vertical Roblox story Shorts
 
 on:
   push:
@@ -22,20 +22,34 @@ concurrency:
 
 jobs:
   render-episode:
-    name: Render pilot — The Last Door
+    name: ${{ matrix.title }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: "01_the_last_door"
+            title: "Episode 1 — The Last Door"
+          - id: "02_the_frozen_minute"
+            title: "Episode 2 — The Frozen Minute"
+          - id: "03_the_copycat_friend"
+            title: "Episode 3 — The Copycat Friend"
+          - id: "04_the_player_in_the_wall"
+            title: "Episode 4 — The Player in the Wall"
+          - id: "05_the_last_server"
+            title: "Episode 5 — The Last Server"
     steps:
       - name: Check out the project
         uses: actions/checkout@v4
 
       - name: Install render dependencies
-        shell: bash
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg xz-utils libegl1 libgl1 libxrender1 libxi6 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libice6 libx11-6
 
-      - name: Install Blender 4.2 from a resilient mirror
+      - name: Install Blender 4.2
         uses: bradyajohnston/setup-blender@v5
         with:
           version: "4.2"
@@ -48,91 +62,98 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install the engine's Python dependencies
+      - name: Install engine dependencies
         run: |
           python -m pip install --upgrade pip
           python setup_check.py --fix
 
-      - name: Stage pilot episode with the bundled Roblox cast
+      - name: Stage episode with bundled Roblox cast
+        env:
+          EPISODE_ID: ${{ matrix.id }}
         run: |
           python tools/season_one_stage.py \
-            --source "bounce/clips/queue/season_01/01_the_last_door/script.txt" \
-            --clip "season1_01_the_last_door"
+            --source "bounce/clips/queue/season_01/${EPISODE_ID}/script.txt" \
+            --clip "season1_${EPISODE_ID}"
 
-      - name: Generate narration and word timings for 70 seconds
-        run: python make_video.py voice "season1_01_the_last_door" --target 70
+      - name: Generate narration and word timings
+        env:
+          EPISODE_ID: ${{ matrix.id }}
+        run: python make_video.py voice "season1_${EPISODE_ID}" --target 70
 
       - name: Check staging and character visibility
+        env:
+          EPISODE_ID: ${{ matrix.id }}
         run: |
-          python make_video.py check "season1_01_the_last_door" 2>&1 | tee "season1-check.log"
+          python make_video.py check "season1_${EPISODE_ID}" 2>&1 | tee "check-${EPISODE_ID}.log"
 
-      - name: Render pilot at full resolution with preview lighting
+      - name: Render genuine 3D Roblox scenes at resource-safe preview resolution
+        env:
+          EPISODE_ID: ${{ matrix.id }}
         run: |
           python tools/season_one_render.py \
-            --clip "season1_01_the_last_door" \
-            --res 1080x1920 \
-            --samples 8 \
+            --clip "season1_${EPISODE_ID}" \
+            --res 540x960 \
+            --samples 4 \
             --quality preview \
             --jobs 1
 
-      - name: Normalize MP4 to exactly 70 seconds
-        shell: bash
+      - name: Upscale and normalize to a 70-second Shorts MP4
+        env:
+          EPISODE_ID: ${{ matrix.id }}
         run: |
           set -euo pipefail
-          CLIP="bounce/clips/season1_01_the_last_door"
+          CLIP="bounce/clips/season1_${EPISODE_ID}"
           test -s "$CLIP/out.mp4"
           ffmpeg -hide_banner -loglevel error -y -i "$CLIP/out.mp4" \
-            -vf "tpad=stop_mode=clone:stop_duration=2" \
+            -vf "scale=1080:1920:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=2" \
             -af "apad=pad_dur=2" -t 70 \
             -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p \
             -c:a aac -b:a 192k -movflags +faststart \
             "$CLIP/episode_70s.mp4"
 
-      - name: Validate playable 70-second vertical MP4
-        shell: bash
+      - name: Validate duration, resolution, and playable streams
+        env:
+          EPISODE_ID: ${{ matrix.id }}
         run: |
           set -euo pipefail
-          FILE="bounce/clips/season1_01_the_last_door/episode_70s.mp4"
+          FILE="bounce/clips/season1_${EPISODE_ID}/episode_70s.mp4"
           test -s "$FILE"
           BYTES=$(stat -c%s "$FILE")
-          if [ "$BYTES" -lt 100000 ]; then
-            echo "MP4 is suspiciously small: ${BYTES} bytes"
-            exit 1
-          fi
+          test "$BYTES" -ge 100000
           DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$FILE")
           python - "$DURATION" <<'PY'
           import sys
           duration = float(sys.argv[1])
           if abs(duration - 70.0) > 0.08:
               raise SystemExit(f"Expected 70.00 seconds, got {duration:.3f}")
-          print(f"Verified MP4 duration: {duration:.3f}s")
+          print(f"Verified duration: {duration:.3f}s")
           PY
           DIMENSIONS=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$FILE")
-          if [ "$DIMENSIONS" != "1080x1920" ]; then
-            echo "Expected 1080x1920 video, got $DIMENSIONS"
-            exit 1
-          fi
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$FILE" | grep -q .
-          echo "Validated $FILE ($BYTES bytes, $DIMENSIONS)"
+          test "$DIMENSIONS" = "1080x1920"
+          VIDEO=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$FILE")
+          AUDIO=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$FILE")
+          test -n "$VIDEO"
+          test -n "$AUDIO"
+          echo "VALIDATED: $FILE ($BYTES bytes, $DIMENSIONS, video=$VIDEO, audio=$AUDIO)"
 
-      - name: Upload validated MP4
+      - name: Upload validated episode MP4
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: bloxora-pilot-last-door-70s-mp4
-          path: bounce/clips/season1_01_the_last_door/episode_70s.mp4
+          name: bloxora-${{ matrix.id }}-70s-shorts-mp4
+          path: bounce/clips/season1_${{ matrix.id }}/episode_70s.mp4
           if-no-files-found: error
           retention-days: 30
 
-      - name: Upload diagnostics (never label these as videos)
+      - name: Upload episode diagnostics (not a video)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: bloxora-pilot-last-door-qc
+          name: bloxora-${{ matrix.id }}-qc
           path: |
-            bounce/clips/season1_01_the_last_door/plan.json
-            bounce/clips/season1_01_the_last_door/timings.json
-            bounce/clips/season1_01_the_last_door/sheet_*.jpg
-            season1-check.log
+            bounce/clips/season1_${{ matrix.id }}/plan.json
+            bounce/clips/season1_${{ matrix.id }}/timings.json
+            bounce/clips/season1_${{ matrix.id }}/sheet_*.jpg
+            check-${{ matrix.id }}.log
           if-no-files-found: ignore
           retention-days: 14
