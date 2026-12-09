@@ -59,3 +59,11 @@ Produce five genuine 70-second, vertical Roblox-style 3D story Shorts:
 - Run #15 / ID `48369299629`: GitHub reports overall status `queued` (run page: https://github.com/arnavbisht1115-cmyk/town-story-engine/actions/runs/48369299629).
 - Job listing showed Episodes 1 and 2 had started and were installing system render dependencies; Episodes 3, 4, and 5 were queued. No step failures were reported at that check.
 - Artifact listing was empty. No MP4 is available yet; the run is not complete.
+
+
+## Follow-up check after user requested completion — 2026-12-09 18:11 UTC
+
+- Run #15 still reports overall `queued`; Episodes 1 and 2 remain in the Blender render step; Episodes 3–5 remain queued due to `max-parallel: 2`.
+- No artifacts have been uploaded, so there are still zero verified MP4s.
+- Attempted to fetch full logs for both active jobs (IDs `148536798933` and `148536799079`). GitHub log-download endpoint returned HTTP 404 `BlobNotFound` for both. This is an observability limitation; it does not establish a render failure.
+- No new retry was launched, because the two renders are still active and repeated triggering could waste runner capacity or cancel/queue work. Continue monitoring this same run rather than starting duplicate runs.
