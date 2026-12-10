@@ -10,6 +10,7 @@ on:
       - "bounce/render/blender_render.py"
       - "tools/season_one_stage.py"
       - "tools/season_one_render.py"
+      - "bounce/tools/vo_prep.py"
       - "bounce/clips/queue/season_01/**"
   workflow_dispatch:
 
@@ -80,6 +81,20 @@ jobs:
           EPISODE_ID: ${{ matrix.id }}
         run: python make_video.py voice "season1_${EPISODE_ID}" --target 70
 
+      - name: Verify narration really reached 70 seconds
+        env:
+          EPISODE_ID: ${{ matrix.id }}
+        run: |
+          python - "bounce/clips/season1_${EPISODE_ID}/timings.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text())
+          duration = float(data.get("duration", 0))
+          if abs(duration - 70.0) > 0.25:
+              raise SystemExit(f"Expected narration timings of 70.00s, got {duration:.3f}s")
+          print(f"Verified narration timing: {duration:.3f}s")
+          PY
+
       - name: Check staging and character visibility
         env:
           EPISODE_ID: ${{ matrix.id }}
@@ -105,8 +120,8 @@ jobs:
           CLIP="bounce/clips/season1_${EPISODE_ID}"
           test -s "$CLIP/out.mp4"
           ffmpeg -hide_banner -loglevel error -y -i "$CLIP/out.mp4" \
-            -vf "scale=1080:1920:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=2" \
-            -af "apad=pad_dur=2" -t 70 \
+            -vf "scale=1080:1920:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=1" \
+            -af "apad=pad_dur=1" -t 70 \
             -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p \
             -c:a aac -b:a 192k -movflags +faststart \
             "$CLIP/episode_70s.mp4"
