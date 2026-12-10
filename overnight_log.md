@@ -91,3 +91,10 @@ Produce five genuine 70-second, vertical Roblox-style 3D story Shorts:
 - A new run must be confirmed from the latest workflow commit before reporting that rendering has restarted.
 - No MP4 from the failed run is being represented as publish-ready.
 - Final acceptance still requires five uploaded MP4 artifacts, each independently validated as 70 seconds, 1080×1920, with playable audio/video; visual review of the frames is still required for duplicate/missing characters and camera/prop issues.
+
+
+### Additional visual-QC finding from the previous run
+- Recovered the full `make_video.py check` output from all five previous jobs. The staging checker printed numerous picture/staging warnings (for example, missing wall/room/phone/camera/prop mappings) and Episode 2 reported actor overlaps.
+- The workflow step nevertheless exited successfully because `cmd_check()` reports its problem count but does not return a failing exit code. Therefore the earlier phrase “character visibility checks passed” only means the check command ran; it does **not** certify the staged shots as visually correct.
+- This is now explicitly recorded as a separate visual-QC blocker. The new run's 70-second narration gate fixes the confirmed duration defect, but it does not by itself prove character/prop/camera correctness. Final MP4s must still be inspected before publication.
+- Current rebuild run: **#16**, ID `48557855591`, commit `dba049932d324c44ebc767bb9480e61f2b034629`. At first check, Episodes 1 and 2 were in progress, Episodes 3–5 queued, and no artifacts had been uploaded yet.
