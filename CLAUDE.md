@@ -24,6 +24,7 @@ Most people using this folder are beginners: often young, often new to coding an
 | is new, says "set me up", "get started", "install", "does it work?", or anything fails because something is missing | `setup` |
 | wants a video, has an idea or a script, says "make a video" | `make-town-video` |
 | wants ideas, a script, a hook or a title | `town-story-scripts` |
+| wants the Kai, Steve and Mira horror season or one of its episodes | `kai-steve-mira-horror` (then `make-town-video` for production) |
 | wants a new character, different clothes, their own avatar | `new-character` |
 
 If `settings.json` does not exist yet, the user has not been set up: start with the `setup` skill before anything else.
