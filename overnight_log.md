@@ -67,3 +67,27 @@ Produce five genuine 70-second, vertical Roblox-style 3D story Shorts:
 - No artifacts have been uploaded, so there are still zero verified MP4s.
 - Attempted to fetch full logs for both active jobs (IDs `148536798933` and `148536799079`). GitHub log-download endpoint returned HTTP 404 `BlobNotFound` for both. This is an observability limitation; it does not establish a render failure.
 - No new retry was launched, because the two renders are still active and repeated triggering could waste runner capacity or cancel/queue work. Continue monitoring this same run rather than starting duplicate runs.
+
+
+## Corrective rebuild — 2026-12-10
+
+### Root cause confirmed from Episode 4 job log
+- The Blender render and MP4 encode completed, but the MP4 was only **53.754 seconds**.
+- The narration/mix duration printed by the render was approximately **51.75 seconds**.
+- Root cause is in `bounce/tools/vo_prep.py`: `speed = min(1.25, max(1.0, d0 / target))`. The lower clamp of 1.0 prevented slowing narration when its natural duration was shorter than the requested 70 seconds. Thus `--target 70` did not actually produce 70-second narration for shorter scripts.
+- This is a code defect, not evidence that the Blender render itself failed.
+
+### Fixes committed
+- Updated `bounce/tools/vo_prep.py` to calculate the actual tempo ratio `d0 / target`, allowing FFmpeg `atempo` to slow narration as well as speed it up.
+- Added a safe supported tempo range (0.50–1.25) and a hard failure if the requested duration cannot be reached safely.
+- Added a hard check that generated voice timing duration is within 0.25 seconds of the requested target.
+- Updated `.github/workflows/season-one-render.yml` to verify every `timings.json` is 70.00 seconds (±0.25s) before staging checks or Blender rendering. This prevents wasting a full render on an incorrectly timed narration.
+- Updated final MP4 padding to a 1-second safety tail; it no longer relies on adding only 2 seconds to a short render.
+- Added `bounce/tools/vo_prep.py` to the workflow push-trigger paths.
+- Voice timing fix commit: `ee6ee0b6677a9ec0364eeb6cc8d6b1eb77e91681`.
+- Workflow validation commit: `dba049932d324c44ebc767bb9480e61f2b034629`.
+
+### Rebuild status
+- A new run must be confirmed from the latest workflow commit before reporting that rendering has restarted.
+- No MP4 from the failed run is being represented as publish-ready.
+- Final acceptance still requires five uploaded MP4 artifacts, each independently validated as 70 seconds, 1080×1920, with playable audio/video; visual review of the frames is still required for duplicate/missing characters and camera/prop issues.
