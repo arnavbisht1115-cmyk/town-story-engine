@@ -43,7 +43,12 @@ def write(path, a, sr):
 a = read(raw, SR)
 a = N.tidy(a, SR, maxp)
 d0 = len(a) / SR
-speed = min(1.25, max(1.0, d0 / target))
+ratio = d0 / target
+# atempo < 1 slows speech down; atempo > 1 speeds it up. The old lower
+# bound of 1.0 made short scripts stay short even when --target was 70.
+if not 0.5 <= ratio <= 1.25:
+    raise SystemExit("Narration length %.2fs cannot safely fit target %.2fs (required atempo %.3f; allowed 0.50-1.25). Revise the script or target." % (d0, target, ratio))
+speed = ratio
 tight = os.path.join(A, "_tight.wav")
 write(tight, a, SR)
 out48 = os.path.join(A, "vo.wav")
@@ -51,6 +56,8 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tight, "-filter:a", "atempo
                 "-ac", "1", out48], check=True)
 a = read(out48, SR)
 dur = len(a) / SR
+if abs(dur - target) > 0.25:
+    raise SystemExit("Voice timing is %.3fs, outside target %.3fs (tolerance 0.25s)." % (dur, target))
 toks = open(script, encoding="utf8").read().split()
 align = N.aligner()
 T = align(a, toks)
