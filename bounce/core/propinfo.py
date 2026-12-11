@@ -64,6 +64,7 @@ PROPS = {
     "maze_door":    dict(size=(7.4, 2.0, 36.0)),
     "maze_slab":    dict(size=(16.0, 3.0, 36.0)),
     "door_leaf":    dict(size=(3.6, 0.4, 5.6)),
+    "red_door":     dict(size=(4.2, 0.55, 6.0)),
     "statue_broken": dict(size=(4.4, 4.4, 8.4)),
     "puddle":       dict(size=(4.4, 4.4, 0.1)),
     "fallen_slab":  dict(size=(9.0, 7.0, 7.5)),
