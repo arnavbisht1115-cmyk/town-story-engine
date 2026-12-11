@@ -906,6 +906,18 @@ def build_beat(plan, i):
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
+    # Cinematic camera accents are attached to the same word-timed events as the sound and VFX.
+    for event in b.get("do", []):
+        if event.get("do") != "fx":
+            continue
+        tt = at(event.get("at", 0.0))
+        kind = event.get("kind")
+        cam = S.camera_at(tt)
+        if kind in ("impact", "red_glow", "blue_glow"):
+            C.kick(cam, tt, back=0.12, down=0.035, roll=2.0, frames=2, recover=0.7)
+        if kind == "glitch":
+            C.shake(cam, tt, min(dur, tt + 0.42), amp=0.018, vamp=0.008, seed=17 + i)
+            C.dutch(cam, tt, deg=4.5, snap=True)
     return S
 
 
