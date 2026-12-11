@@ -1415,6 +1415,49 @@ def build_effects(data):
                 for j, sc in enumerate(seq):
                     ob.scale = (sz * sc, sz * sc, sz * sc)
                     ob.keyframe_insert("scale", frame=fs + j)
+        elif kind in ("red_glow", "blue_glow"):
+            color = e.get("color", "#ef4444" if kind == "red_glow" else "#38bdf8")
+            strength = emit_mat(kind + "_mat", color, e.get("energy", 5.0))
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=e.get("radius", 0.55),
+                                                 location=tuple(e["pos"]))
+            ob = bpy.context.object
+            ob.name = kind
+            ob.data.materials.append(strength)
+            frames = max(4, int(round(e.get("frames", 24) * k)))
+            _key_life(ob, f0, f0 + frames)
+            for j in range(frames + 1):
+                u = j / frames
+                pulse = 0.75 + 0.25 * math.sin(u * math.pi * 5)
+                sc = pulse * (1.0 - 0.25 * u)
+                ob.scale = (sc, sc, sc)
+                ob.keyframe_insert("scale", frame=f0 + j)
+        elif kind == "flicker":
+            light_data = bpy.data.lights.new("horror_flicker", type="POINT")
+            light_data.color = tuple(hexcol(e.get("color", "#ef4444"))[:3])
+            light_data.energy = float(e.get("energy", 300))
+            light_data.shadow_soft_size = 1.2
+            light_obj = _link(bpy.data.objects.new("horror_flicker", light_data))
+            light_obj.location = tuple(e.get("pos", (0, 0, 4)))
+            frames = max(4, int(round(e.get("frames", 20) * k)))
+            for j in range(frames + 1):
+                light_data.energy = float(e.get("energy", 300)) * (0.15 if j % 4 in (1, 2) else (0.8 if j % 4 == 3 else 1.0))
+                light_data.keyframe_insert("energy", frame=f0 + j)
+        elif kind == "fog":
+            # Subtle local EEVEE volume for atmospheric depth; kept low-density for legibility.
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=tuple(e.get("pos", (0, 0, 5))))
+            ob = bpy.context.object
+            ob.name = "horror_fog_volume"
+            ob.scale = tuple(float(v) / 2.0 for v in e.get("size", (34.0, 24.0, 11.0)))
+            mat_fog = bpy.data.materials.new("horror_fog_volume_mat")
+            mat_fog.use_nodes = True
+            nt = mat_fog.node_tree
+            nt.nodes.clear()
+            out = nt.nodes.new("ShaderNodeOutputMaterial")
+            vol = nt.nodes.new("ShaderNodeVolumePrincipled")
+            vol.inputs["Color"].default_value = hexcol(e.get("color", "#6f7895"))
+            vol.inputs["Density"].default_value = float(e.get("density", 0.008))
+            nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
+            ob.data.materials.append(mat_fog)
         elif kind == "impact":
             nlines = e.get("n", 7)
             rad = e.get("radius", 1.6)
