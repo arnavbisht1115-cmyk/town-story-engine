@@ -25,7 +25,7 @@ jobs:
   render-episode:
     name: ${{ matrix.title }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 2
