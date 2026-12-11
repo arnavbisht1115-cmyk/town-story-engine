@@ -76,8 +76,9 @@ def story_actions(ep, s, names):
         add("mira", "run", at="w2", to=[3.0, -1.5])
     if any(x in t for x in ("touches", "grabs", "pulls", "reaches", "turns it", "throws", "smashes", "slams")):
         focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
-        add(focus, "point", at="w1", xy=[0.0, -3.0], face="determined")
-        add(focus, "look", at="w3", turn=22, nod=12)
+        add(focus, "walk", at="w0", to=[0.0, -2.8])
+        add(focus, "point", at="w2", xy=[0.0, -3.5], face="determined")
+        add(focus, "look", at="w4", turn=22, nod=12)
     if any(x in t for x in ("whisper", "voice", "hears", "tapping", "counting down", "screams")):
         add("kai", "shock", at="w0")
         add("steve", "look", at="w1", turn=55)
@@ -109,12 +110,11 @@ def story_props(s):
     props = []
     if "door" in t:
         props.append({"prop": "door_leaf", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0})
-    if "key" in t:
-        props.append({"prop": "golden_key", "name": "silver key", "pos": [-1.5, -1.0, 0.0], "scale": 0.55})
     if "camera" in t or "photo" in t or "photograph" in t:
         props.append({"prop": "camera", "name": "camera", "pos": [0.8, -1.0, 0.0]})
-    if "phone" in t or "selfie" in t:
-        props.append({"prop": "phone", "name": "phone", "pos": [0.8, -1.0, 0.0]})
+    if "throws the silver key" in t:
+        props.append({"prop": "golden_key", "name": "silver key", "pos": [3.0, -1.0, 0.0],
+                      "scale": 0.55, "path": [["w0", 3.0, -1.0, 0], ["w5", -5.0, -6.0, 0]]})
     return props
 
 def story_signs(s):
@@ -168,6 +168,17 @@ def main():
         }
         beat["props"] = story_props(sentence)
         beat["signs"] = story_signs(sentence)
+        low = sentence.lower()
+        if "finds a small silver key" in low or "keyhole" in low:
+            beat["do"].append(action("kai", "hold", at="w1", item="golden_key"))
+        if "key is resting there" in low or "steve looks at his palm" in low:
+            beat["do"].append(action("steve", "hold", at="w1", item="golden_key"))
+        if "camera flashes" in low and "mira" in names:
+            beat["do"].append(action("mira", "photo", at="w1", item="camera"))
+        if "mira grabs the camera" in low:
+            beat["do"].append(action("mira", "photo", at="w1", item="camera", target="copy_steve"))
+        if "phone lights up" in low or "phone screen" in low:
+            beat["do"].append(action("kai", "hold", at="w1", item="phone"))
         if ep == "01" and "shadowy version" in sentence.lower():
             beat["do"].append(action("shadow_kai", "point", at="w1", xy=[-3.2, -0.2], face="angry"))
             beat["do"].append(action("kai", "backwards", at="w2", dist=1.5, dur=0.55))
