@@ -17,30 +17,59 @@ def tone(f, d, a=0.004, harm=(1, 0.3, 0.1)): t = t_(d); return sum(h * np.sin(2 
 def noise(d): return rs.randn(int(d * SR))
 def smooth(x, n): return np.convolve(x, np.ones(n) / n, 'same')
 SFX = {
-    'whoosh': lambda: smooth(noise(0.34), 60) * np.sin(np.pi * t_(0.34) / 0.34) ** 2 * 5.0,                       # big camera moves, entrances
-    'pop': lambda: np.sin(2 * np.pi * (520 * t_(0.09) + 2600 * t_(0.09) ** 2)) * env(0.09, 0.002),                # things appearing, face snaps
-    'sparkle': lambda: sum(np.pad(tone(f, 0.5, 0.002, (1, 0.2)), (int(i * 0.045 * SR), int((4 - i) * 0.045 * SR))) for i, f in enumerate([1568, 1976, 2349, 3136, 3951])) * 0.5,  # the rule firing
-    'ding': lambda: tone(1760, 0.7, 0.002, (1, 0.4, 0.15)) * 0.7,                                                  # idea bulb
+    'whoosh': lambda: smooth(noise(0.34), 60) * np.sin(np.pi * t_(0.34) / 0.34) ** 2 * 5.0,
+    'pop': lambda: np.sin(2 * np.pi * (520 * t_(0.09) + 2600 * t_(0.09) ** 2)) * env(0.09, 0.002),
+    'sparkle': lambda: sum(np.pad(tone(f, 0.5, 0.002, (1, 0.2)), (int(i * 0.045 * SR), int((4 - i) * 0.045 * SR))) for i, f in enumerate([1568, 1976, 2349, 3136, 3951])) * 0.5,
+    'ding': lambda: tone(1760, 0.7, 0.002, (1, 0.4, 0.15)) * 0.7,
     'boing': lambda: np.sin(2 * np.pi * np.cumsum(180 + 240 * np.abs(np.sin(2 * np.pi * 7 * t_(0.38)))) / SR) * env(0.38, 0.004),
     'thud': lambda: np.sin(2 * np.pi * np.cumsum(120 * np.exp(-t_(0.25) * 14) + 45) / SR) * env(0.25, 0.002) * 1.4,
     'sad': lambda: np.concatenate([tone(392, 0.28, 0.01, (1, 0.5)), tone(311, 0.5, 0.01, (1, 0.5))]) * 0.6,
-    'rise': lambda: np.sin(2 * np.pi * np.cumsum(300 + 900 * (t_(0.5) / 0.5) ** 2) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,   # floating up, growing
+    'rise': lambda: np.sin(2 * np.pi * np.cumsum(300 + 900 * (t_(0.5) / 0.5) ** 2) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'fall': lambda: np.sin(2 * np.pi * np.cumsum(1100 - 800 * (t_(0.5) / 0.5)) / SR) * np.sin(np.pi * t_(0.5) / 0.5) * 0.6,
     'tick': lambda: tone(2400, 0.04, 0.001, (1,)) * 0.5,
+    'clock_tick': lambda: tone(2100, 0.055, 0.001, (1, 0.22)) * 0.65,
+    'knock': lambda: (tone(92, 0.16, 0.001, (1, 0.35, 0.12)) + smooth(noise(0.16), 22) * env(0.16, 0.001) * 0.7) * 0.85,
+    'door_creak': lambda: (np.sin(2 * np.pi * np.cumsum(170 - 55 * t_(0.8)) / SR) * 0.55 + smooth(noise(0.8), 90) * 0.35) * np.sin(np.pi * t_(0.8) / 0.8),
+    'door_slam': lambda: (tone(58, 0.32, 0.001, (1, 0.45, 0.2)) + smooth(noise(0.32), 18) * env(0.32, 0.001) * 0.8) * 0.95,
+    'whisper': lambda: smooth(noise(0.9), 170) * np.sin(np.pi * t_(0.9) / 0.9) ** 1.5 * 2.8,
+    'heartbeat': lambda: np.pad(tone(54, 0.22, 0.001, (1, 0.25, 0.1)), (0, int(0.16 * SR)))[:int(0.38 * SR)] + np.pad(tone(46, 0.18, 0.001, (1, 0.2)), (int(0.25 * SR), int(0.13 * SR)))[:int(0.38 * SR)],
+    'sting': lambda: (tone(110, 0.65, 0.002, (1, 0.5, 0.25)) + tone(311, 0.65, 0.002, (1, 0.2)) + tone(466, 0.65, 0.002, (1, 0.1))) * np.sin(np.pi * t_(0.65) / 0.65) * 0.55,
+    'impact_sting': lambda: (tone(48, 0.55, 0.001, (1, 0.45, 0.2)) + smooth(noise(0.55), 25) * env(0.55, 0.001)) * 0.9,
+    'camera_shutter': lambda: (smooth(noise(0.12), 8) * env(0.12, 0.001) + tone(1800, 0.08, 0.001, (1, 0.2))) * 0.8,
+    'key_jingle': lambda: (tone(1450, 0.28, 0.001, (1, 0.5)) + tone(2180, 0.22, 0.001, (1, 0.25))) * np.exp(-t_(0.28) * 9) * 0.55,
+    'phone_buzz': lambda: smooth(noise(0.48), 28) * (0.5 + 0.5 * np.sin(2 * np.pi * 24 * t_(0.48))) * np.sin(np.pi * t_(0.48) / 0.48) * 1.5,
+    'glitch': lambda: (noise(0.24) * np.sin(np.pi * t_(0.24) / 0.24) + tone(95, 0.24, 0.001, (1, 0.3))) * 0.5,
+    'scratch': lambda: smooth(noise(0.65), 16) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * t_(0.65))) * np.sin(np.pi * t_(0.65) / 0.65) * 1.2,
+    'electrical_hum': lambda: (np.sin(2 * np.pi * 58 * t_(0.9)) + 0.25 * np.sin(2 * np.pi * 117 * t_(0.9))) * np.sin(np.pi * t_(0.9) / 0.9) * 0.45,
 }
-def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. Deliberately simple and quiet.
-    out = np.zeros(int(d * SR) + SR); beat = 60 / 112; chords = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
-    def put(x, t, g=1.0):
-        i = int(t * SR)
-        if i < len(out): n = min(len(x), len(out) - i); out[i:i + n] += x[:n] * g
-    b = 0
-    while b * beat < d:
-        ch = chords[(b // 4) % 4]; step = b % 4
-        put(tone(ch[0] / 2, 0.4, 0.004, (1, 0.5, 0.2)), b * beat, 0.5)
-        put(tone(ch[[0, 2, 1, 2][step]] * 2, 0.3, 0.002, (1, 0.25)), b * beat, 0.35); put(tone(ch[[1, 0, 2, 1][step]] * 2, 0.25, 0.002, (1, 0.25)), (b + 0.5) * beat, 0.28)
-        for k in (0, 0.5): put(smooth(noise(0.05), 3) * env(0.05, 0.002), (b + k) * beat, 0.05)
-        b += 1
-    return out[:int(d * SR)]
+def bed(d):
+    """Original suspense bed: low detuned drone, sparse minor pulses and restrained high-frequency air."""
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    slow = 0.62 + 0.24 * np.sin(2 * np.pi * 0.075 * t) + 0.10 * np.sin(2 * np.pi * 0.031 * t + 1.4)
+    drone = (0.52 * np.sin(2 * np.pi * 55.0 * t) +
+             0.22 * np.sin(2 * np.pi * 55.7 * t) +
+             0.14 * np.sin(2 * np.pi * 82.4 * t) +
+             0.08 * np.sin(2 * np.pi * 110.0 * t))
+    air = smooth(noise(d), 900) * (0.18 + 0.12 * np.sin(2 * np.pi * 0.11 * t))
+    out = drone * slow + air
+    beat = 60.0 / 72.0
+    for b in np.arange(0.0, d, beat * 2):
+        i = int(b * SR)
+        if i < n:
+            pulse = tone(42, 0.34, 0.002, (1, 0.25, 0.08)) * 0.42
+            m = min(len(pulse), n - i)
+            out[i:i + m] += pulse[:m]
+    # A restrained, dissonant minor-third motif every four seconds.
+    for b in np.arange(0.0, d, 4.0):
+        i = int(b * SR)
+        if i < n:
+            note = tone(146.8, 1.25, 0.01, (1, 0.35, 0.12)) + tone(174.6, 1.25, 0.01, (1, 0.2))
+            m = min(len(note), n - i)
+            out[i:i + m] += note[:m] * 0.12
+    return out * 0.32
+
+
 vo = load('audio/vo.wav'); n = int(float(sys.argv[1]) * SR) if len(sys.argv) > 1 else len(vo) + int(0.35 * SR); pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; vo = pad(vo)
 mfile = next((f for f in sorted(glob.glob('audio/music.*'))), None)
 music = pad(np.tile(load(mfile), 1 + n // max(1, len(load(mfile))))) if mfile else bed(n / SR)
