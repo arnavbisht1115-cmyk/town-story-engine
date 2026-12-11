@@ -109,7 +109,12 @@ def story_props(s):
     t = s.lower()
     props = []
     if "door" in t:
-        props.append({"prop": "red_door", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0})
+        door = {"prop": "red_door", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0}
+        if any(w in t for w in ("opens", "swings open")):
+            door["path"] = [["w0", 0.0, -4.5, 0], ["w5", 0.0, -4.5, 72]]
+        elif any(w in t for w in ("slams shut", "slam the door", "shut the door")):
+            door["path"] = [["w0", 0.0, -4.5, 72], ["w4", 0.0, -4.5, 0]]
+        props.append(door)
     if any(w in t for w in ("clock", "clock face", "clock hands")):
         props.append({"prop": "wall_clock", "name": "clock", "pos": [0.0, -4.5, 4.0], "yaw": 0})
     if "finds a small silver key" in t:
@@ -118,10 +123,11 @@ def story_props(s):
     if "throws the silver key" in t:
         props.append({"prop": "silver_key", "name": "silver key", "pos": [3.0, -1.0, 0.0],
                       "scale": 0.75, "path": [["w0", 3.0, -1.0, 0], ["w5", -5.0, -6.0, 0]]})
-    if "camera" in t or "photo" in t or "photograph" in t:
-        props.append({"prop": "camera", "name": "camera", "pos": [0.8, -1.0, 0.0]})
-    if "phone" in t or "selfie" in t:
-        props.append({"prop": "phone", "name": "phone", "pos": [0.8, -1.0, 0.0]})
+    if any(w in t for w in ("computer screens", "biggest screen", "screen shows", "glowing blue screen")):
+        for x in (-4.0, 0.0, 4.0):
+            props.append({"prop": "server_screen", "name": "screen", "pos": [x, -4.5, 0.0], "yaw": 0})
+    if "stone" in t and any(w in t for w in ("smashes", "smash", "hits")):
+        props.append({"prop": "stone", "name": "stone", "pos": [-1.5, -1.0, 0.0], "scale": 0.8})
     return props
 
 
@@ -286,10 +292,14 @@ def main():
             beat["do"].append(action("kai", "hold", at="w1", item="silver_key"))
         if "key is resting there" in low or "steve looks at his palm" in low:
             beat["do"].append(action("steve", "hold", at="w1", item="silver_key"))
+        if "find a strange camera" in low and "kai" in names:
+            beat["do"].append(action("kai", "hold", at="w2", item="camera"))
         if "camera flashes" in low and "mira" in names:
             beat["do"].append(action("mira", "photo", at="w1", item="camera"))
         if "mira grabs the camera" in low:
             beat["do"].append(action("mira", "photo", at="w1", item="camera", target="copy_steve"))
+        if "group selfie" in low and "kai" in names:
+            beat["do"].append(action("kai", "selfie", at="w2", face="worried"))
         if "phone lights up" in low or "phone screen" in low:
             beat["do"].append(action("kai", "hold", at="w1", item="phone"))
         if ep == "01" and "shadowy version" in sentence.lower():
@@ -301,6 +311,10 @@ def main():
         if ep == "04" and "three figures" in sentence.lower():
             for n in ("copy_kai", "copy_steve", "copy_mira"):
                 beat["do"].append(action(n, "pose", at="w1", pose={"rarm.swing": 35}, face="neutral"))
+        if ep == "02" and "smashes the clock with a stone" in low:
+            beat["do"].append(action("kai", "hold", at="w0", item="stone"))
+            beat["do"].append(action("kai", "walk", at="w1", to=[0.0, -3.0]))
+            beat["do"].append(action("kai", "point", at="w3", xy=[0.0, -4.0], face="angry"))
         if ep == "05" and "jump through" in sentence.lower():
             for n in ("kai", "steve", "mira"):
                 if n in names:
