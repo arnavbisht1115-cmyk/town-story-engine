@@ -109,14 +109,21 @@ def story_props(s):
     t = s.lower()
     props = []
     if "door" in t:
-        props.append({"prop": "red_door", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0,
-                      "scale": 1.0})
+        props.append({"prop": "red_door", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0})
+    if any(w in t for w in ("clock", "clock face", "clock hands")):
+        props.append({"prop": "wall_clock", "name": "clock", "pos": [0.0, -4.5, 4.0], "yaw": 0})
+    if "finds a small silver key" in t:
+        props.append({"prop": "silver_key", "name": "silver key", "pos": [-5.8, -3.0, 0.05],
+                      "show": "w0", "hide": "w3", "scale": 0.75})
+    if "throws the silver key" in t:
+        props.append({"prop": "silver_key", "name": "silver key", "pos": [3.0, -1.0, 0.0],
+                      "scale": 0.75, "path": [["w0", 3.0, -1.0, 0], ["w5", -5.0, -6.0, 0]]})
     if "camera" in t or "photo" in t or "photograph" in t:
         props.append({"prop": "camera", "name": "camera", "pos": [0.8, -1.0, 0.0]})
-    if "throws the silver key" in t:
-        props.append({"prop": "golden_key", "name": "silver key", "pos": [3.0, -1.0, 0.0],
-                      "scale": 0.55, "path": [["w0", 3.0, -1.0, 0], ["w5", -5.0, -6.0, 0]]})
+    if "phone" in t or "selfie" in t:
+        props.append({"prop": "phone", "name": "phone", "pos": [0.8, -1.0, 0.0]})
     return props
+
 
 def story_sound_and_fx(s):
     t = s.lower()
@@ -126,45 +133,98 @@ def story_sound_and_fx(s):
     def fx(kind, at="w0", **params):
         events.append({"do": "fx", "kind": kind, "at": at, **params})
 
-    # Sound IDs below are already used by the renderer; no invented audio filenames.
-    if any(w in t for w in ("door slams", "slams shut", "crashes", "smashes", "hits the floor")):
-        sound("thud", "w1", 0.85)
-        fx("impact", "w1", pos=[0.0, -4.0, 0.2], radius=1.8, n=8)
-        fx("dust", "w1", pos=[0.0, -4.0, 0.0], n=8, spread=1.5, size=0.5)
-    elif any(w in t for w in ("knocks", "knocking", "scratching", "tapping")):
-        sound("hit_soft_light", "w1", 0.45)
-        fx("impact", "w1", pos=[0.0, -4.0, 1.0], radius=0.8, n=4)
-    if any(w in t for w in ("opens the door", "door opens", "door swings", "opens slowly")):
-        sound("whoosh", "w1", 0.45)
-        fx("dust", "w2", pos=[0.0, -4.0, 0.0], n=5, spread=1.0, size=0.35)
-    if any(w in t for w in ("key", "keyhole")):
-        sound("sparkle", "w1", 0.45)
-        fx("sparkle", "w1", pos=[0.0, -2.5, 2.0], n=4, area=0.8, size=0.8)
-    if any(w in t for w in ("camera flashes", "takes a photo", "mira grabs the camera")):
-        sound("ui_toggle", "w1", 0.65)
-        fx("flash", "w1", color="#ffffff", half=1.5, peak=0.55, frames=5)
-    if any(w in t for w in ("appears", "materializes", "shadowy version", "copycat", "fake steve")):
-        sound("ui_pop", "w1", 0.65)
-        fx("flash", "w1", color="#ef4444", half=2.0, peak=0.32, frames=6)
-        fx("sparkle", "w1", pos=[0.0, -3.0, 2.5], n=5, area=1.2)
-    if any(w in t for w in ("runs", "races", "chases", "escapes", "rushes")):
-        sound("whoosh", "w1", 0.4)
-    if any(w in t for w in ("falls", "fell", "tumbles", "drops out")):
+    # Episode 1: red door, knocks, whisper, key, shadow and scratching wall.
+    if "door" in t and any(w in t for w in ("appears", "opens", "vanish", "vanishes", "slam", "shut")):
+        sound("door_creak" if any(w in t for w in ("opens", "appears")) else "door_slam", "w2", 0.72)
+        fx("red_glow", "w2", pos=[0.0, -4.0, 2.8], color="#ef3340", radius=1.8, frames=26)
+        fx("flicker", "w2", pos=[0.0, -2.0, 5.0], color="#ef4444", energy=420, frames=20)
+    if any(w in t for w in ("knocks", "knock", "tapping", "scratching")):
+        sound("knock", "w1", 0.72)
+        fx("impact", "w1", pos=[0.0, -4.0, 1.8], radius=0.9, n=5, frames=3)
+    if any(w in t for w in ("whisper", "whispers", "voice says", "mouthing")):
+        sound("whisper", "w2", 0.55)
+        fx("fog", "w0", pos=[0.0, 0.0, 5.0], size=[34.0, 24.0, 11.0], density=0.009, color="#6f7895")
+    if "key" in t or "keyhole" in t:
+        sound("key_jingle", "w2", 0.7)
+        fx("sparkle", "w2", pos=[0.0, -4.0, 2.8], n=5, area=0.35, size=0.65)
+    if any(w in t for w in ("shadowy version", "copycat", "second steve", "three figures", "copy of kai")):
+        sound("sting", "w1", 0.8)
+        fx("glitch", "w1", frames=9, strength=0.8)
+        fx("red_glow", "w1", pos=[0.0, -2.5, 3.0], color="#ff2738", radius=1.2, frames=22)
+    if any(w in t for w in ("scratching", "crack spreads", "crack")):
+        sound("scratch", "w1", 0.6)
+        fx("dust", "w1", pos=[0.0, -3.5, 2.5], n=8, spread=1.0, size=0.35)
+
+    # Episode 2: backwards clock, time-freeze ticks, frozen rain, final strike.
+    if "clock" in t or "tick" in t or "ticks" in t or "13:13" in t:
+        sound("clock_tick", "w1", 0.58)
+        fx("blue_glow", "w1", pos=[0.0, -4.0, 4.0], color="#38bdf8", radius=1.6, frames=24)
+    if any(w in t for w in ("freezes", "frozen", "freeze", "stops time")):
+        sound("heartbeat", "w1", 0.55)
+        fx("glitch", "w1", frames=7, strength=0.55)
+        fx("fog", "w0", pos=[0.0, 0.0, 5.0], size=[34.0, 24.0, 11.0], density=0.007, color="#6582a8")
+    if any(w in t for w in ("smashes", "smash", "breaks the clock")):
+        sound("impact_sting", "w2", 0.9)
+        fx("impact", "w2", pos=[0.0, -4.0, 3.0], radius=2.0, n=12, frames=4)
+        fx("dust", "w2", pos=[0.0, -4.0, 3.0], n=9, spread=1.4, size=0.45)
+
+    # Episode 3: camera shutter, photo duplication, copycat glitch and reversal.
+    if any(w in t for w in ("camera flashes", "photo flashes", "takes a photo", "grabs the camera")):
+        sound("camera_shutter", "w1", 0.78)
+        fx("flash", "w1", color="#ffffff", half=1.5, peak=0.8, frames=6)
+    if any(w in t for w in ("photo", "photograph", "extra person", "copycat", "second steve", "fake steve")):
+        sound("glitch", "w1", 0.68)
+        fx("glitch", "w1", frames=10, strength=0.75)
+        fx("blue_glow", "w1", pos=[0.0, -2.5, 3.0], color="#60a5fa", radius=1.0, frames=18)
+    if any(w in t for w in ("tumbles out", "trapped inside", "pounding")):
+        sound("impact_sting", "w2", 0.82)
+        fx("impact", "w2", pos=[0.0, -1.0, 1.0], radius=1.5, n=9)
+
+    # Episode 4: wall taps, usernames typing, screens, copies and door reveal.
+    if any(w in t for w in ("tapping", "counting down", "crack", "wallpaper")):
+        sound("knock", "w1", 0.65)
+        fx("impact", "w1", pos=[0.0, -3.0, 2.0], radius=0.8, n=5)
+    if any(w in t for w in ("screen", "message", "username", "types itself", "player one", "player four")):
+        sound("glitch", "w1", 0.7)
+        fx("glitch", "w1", frames=8, strength=0.7)
+        fx("blue_glow", "w1", pos=[0.0, -3.0, 3.0], color="#38bdf8", radius=1.5, frames=20)
+    if any(w in t for w in ("three figures", "copy of kai", "raises one hand")):
+        sound("sting", "w1", 0.8)
+        fx("red_glow", "w1", pos=[0.0, -3.0, 2.8], color="#ef4444", radius=1.2, frames=22)
+
+    # Episode 5: server-room power, UI confirmation, world break-up and final reveal.
+    if any(w in t for w in ("computer screens", "biggest screen", "admin", "server")):
+        sound("electrical_hum", "w0", 0.45)
+        fx("blue_glow", "w1", pos=[0.0, -3.0, 3.0], color="#38bdf8", radius=1.7, frames=30)
+        fx("fog", "w0", pos=[0.0, 0.0, 5.0], size=[34.0, 24.0, 11.0], density=0.009, color="#53647e")
+    if any(w in t for w in ("break into square pieces", "shuts down", "screen goes black")):
+        sound("glitch", "w1", 0.8)
+        fx("glitch", "w1", frames=14, strength=0.9)
+        fx("impact", "w1", pos=[0.0, -2.0, 2.0], radius=1.7, n=10)
+    if any(w in t for w in ("phone lights up", "friend request", "online in your room")):
+        sound("phone_buzz", "w1", 0.8)
+        fx("blue_glow", "w1", pos=[0.0, -1.0, 2.0], color="#60a5fa", radius=0.8, frames=18)
+        fx("glitch", "w2", frames=6, strength=0.6)
+
+    # Footsteps are generated by the engine's surface-aware Foley pass for walking/running.
+    if any(w in t for w in ("runs", "race", "races", "chase", "escapes", "rushes")):
+        sound("whoosh", "w1", 0.35)
+    if any(w in t for w in ("falls", "fell", "tumbles", "slams", "crashes")):
         sound("thud", "w2", 0.8)
-        fx("impact", "w2", pos=[0.0, -1.0, 0.2], radius=1.4, n=7)
-        fx("dust", "w2", pos=[0.0, -1.0, 0.0], n=7, spread=1.3, size=0.45)
-    if any(w in t for w in ("screams", "jumpscare", "jumps out", "lunges")):
-        sound("punch_light", "w1", 0.75)
+        fx("impact", "w2", pos=[0.0, -1.0, 0.2], radius=1.5, n=8)
+    if any(w in t for w in ("screams", "jumpscare", "lunges")):
+        sound("impact_sting", "w1", 0.9)
         fx("flash", "w1", color="#ef4444", half=2.0, peak=0.48, frames=5)
+        fx("glitch", "w1", frames=7, strength=0.85)
     return events
 
 
 def story_look(set_name, sentence):
     t = sentence.lower()
-    if set_name == "school_hall":
-        return "hall_night" if any(w in t for w in ("dark", "shadow", "midnight", "after hours", "flicker")) else "hall"
+    if set_name in ("school_hall", "school_hall_night"):
+        return "hall_night" if any(w in t for w in ("dark", "shadow", "midnight", "after hours", "flicker", "whisper", "tapping")) else "hall"
     if set_name in ("bedroom", "baseplate_night"):
-        return "night" if any(w in t for w in ("shadow", "dark", "midnight", "horror", "screams", "glowing")) else ("room" if set_name == "bedroom" else "night")
+        return "night" if any(w in t for w in ("shadow", "dark", "midnight", "horror", "screams", "glowing", "whisper", "scratching")) else ("room" if set_name == "bedroom" else "night")
     return None
 
 
@@ -223,9 +283,9 @@ def main():
         beat["signs"] = story_signs(sentence)
         low = sentence.lower()
         if "finds a small silver key" in low or "keyhole" in low:
-            beat["do"].append(action("kai", "hold", at="w1", item="golden_key"))
+            beat["do"].append(action("kai", "hold", at="w1", item="silver_key"))
         if "key is resting there" in low or "steve looks at his palm" in low:
-            beat["do"].append(action("steve", "hold", at="w1", item="golden_key"))
+            beat["do"].append(action("steve", "hold", at="w1", item="silver_key"))
         if "camera flashes" in low and "mira" in names:
             beat["do"].append(action("mira", "photo", at="w1", item="camera"))
         if "mira grabs the camera" in low:
