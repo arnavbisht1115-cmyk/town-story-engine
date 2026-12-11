@@ -527,6 +527,18 @@ def door_leaf(k):
     k.sphere(0.2, (3.1, 0.28, 2.7), "#facc15", rough=0.3)
 
 
+def red_door(k):
+    """Deep-red horror door with dark frame, inset panels and a brass handle."""
+    k.box((4.35, 0.42, 6.15), (0.0, 0.0, 3.075), "#171923", rough=0.65, bevel=0.08)
+    k.box((3.95, 0.30, 5.75), (0.0, 0.04, 3.0), "#991b1b", rough=0.55, bevel=0.07)
+    k.box((3.45, 0.08, 5.25), (0.0, 0.22, 3.0), "#b91c1c", rough=0.48, bevel=0.04)
+    for x in (-1.55, 1.55):
+        for z in (1.0, 3.0, 5.0):
+            k.box((0.12, 0.10, 0.55), (x, 0.29, z), "#374151", rough=0.5, bevel=0.02)
+    k.box((0.55, 0.12, 0.12), (1.15, 0.34, 2.7), "#facc15", rough=0.25, emit=0.25, bevel=0.03)
+    k.sphere(0.14, (1.35, 0.40, 2.7), "#facc15", rough=0.25, emit=0.2)
+
+
 def statue_broken(k):
     """A broken stone statue on a pedestal: legs and half a torso standing, the head on the ground."""
     k.box((4.0, 4.0, 2.4), (0, 0, 1.2), STONE2, rough=0.9, bevel=0.15)
@@ -621,7 +633,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "controller mug knife soda toothbrush ticket golden_key remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
-    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
+    "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf red_door "
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 
 
