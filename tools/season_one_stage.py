@@ -330,3 +330,5 @@ if __name__ == "__main__":
     main()
 
 # Production pass: cinematic horror staging, timed VFX, close-up inserts and synced sound cues.
+
+# Trigger final all-episode cinematic horror production pass.
