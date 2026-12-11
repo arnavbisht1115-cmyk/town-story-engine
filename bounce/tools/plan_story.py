@@ -489,12 +489,15 @@ def build_beat(plan, i):
             continue
         if verb == "fx":
             kind = d.get("kind", "sparkle")
-            params = dict(d.get("params", {}))
+            # Preserve every effect parameter from the beat (pos, color, radius, density, frames, etc.).
+            params = {key: value for key, value in d.items()
+                      if key not in ("do", "kind", "at", "who", "params")}
+            params.update(d.get("params", {}))
             if "who" in d:
                 actor = actors[d["who"]]
                 params.setdefault("pos", (actor.value("root.x", t), actor.value("root.y", t), 2.0))
-            elif "pos" in d:
-                params["pos"] = tuple(d["pos"])
+            elif "pos" in params:
+                params["pos"] = tuple(params["pos"])
             S.effect(t, kind, **params)
             continue
         a = actors[d["who"]]
