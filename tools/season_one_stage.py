@@ -119,15 +119,13 @@ def story_props(s):
         props.append({"prop": "wall_clock", "name": "clock", "pos": [0.0, -4.5, 4.0], "yaw": 0})
     if "finds a small silver key" in t:
         props.append({"prop": "silver_key", "name": "silver key", "pos": [-5.8, -3.0, 0.05],
-                      "show": "w0", "hide": "w3", "scale": 0.75})
+                      "show": "w0", "hide": "w1", "scale": 0.75})
     if "throws the silver key" in t:
         props.append({"prop": "silver_key", "name": "silver key", "pos": [3.0, -1.0, 0.0],
                       "scale": 0.75, "path": [["w0", 3.0, -1.0, 0], ["w5", -5.0, -6.0, 0]]})
     if any(w in t for w in ("computer screens", "biggest screen", "screen shows", "glowing blue screen")):
         for x in (-4.0, 0.0, 4.0):
             props.append({"prop": "server_screen", "name": "screen", "pos": [x, -4.5, 0.0], "yaw": 0})
-    if "stone" in t and any(w in t for w in ("smashes", "smash", "hits")):
-        props.append({"prop": "stone", "name": "stone", "pos": [-1.5, -1.0, 0.0], "scale": 0.8})
     return props
 
 
@@ -157,6 +155,7 @@ def story_sound_and_fx(s):
         sound("sting", "w1", 0.8)
         fx("glitch", "w1", frames=9, strength=0.8)
         fx("red_glow", "w1", pos=[0.0, -2.5, 3.0], color="#ff2738", radius=1.2, frames=22)
+        fx("eyes", "w1", pos=[0.0, -2.4, 3.2], color="#ff2738", radius=0.12, frames=24)
     if any(w in t for w in ("scratching", "crack spreads", "crack")):
         sound("scratch", "w1", 0.6)
         fx("dust", "w1", pos=[0.0, -3.5, 2.5], n=8, spread=1.0, size=0.35)
@@ -197,6 +196,7 @@ def story_sound_and_fx(s):
     if any(w in t for w in ("three figures", "copy of kai", "raises one hand")):
         sound("sting", "w1", 0.8)
         fx("red_glow", "w1", pos=[0.0, -3.0, 2.8], color="#ef4444", radius=1.2, frames=22)
+        fx("eyes", "w1", pos=[0.0, -2.8, 3.1], color="#ef4444", radius=0.12, frames=24)
 
     # Episode 5: server-room power, UI confirmation, world break-up and final reveal.
     if any(w in t for w in ("computer screens", "biggest screen", "admin", "server")):
