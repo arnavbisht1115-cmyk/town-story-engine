@@ -155,9 +155,9 @@ def silver_key(k):
 
 def wall_clock(k):
     """Chunky blue-faced Roblox wall clock with luminous hands and tick marks."""
-    k.cyl(1.25, 0.28, (0, 0, 1.3), "#111827", rough=0.35, bevel=0.08, sides=48)
-    k.cyl(1.08, 0.12, (0, 0.22, 1.3), "#0f2944", rough=0.3, bevel=0.04, sides=48)
-    k.torus(1.12, 0.075, (0, 0.30, 1.3), "#38bdf8", rough=0.2, emit=0.5, seg=48, ring=12)
+    k.cyl(1.25, 0.28, (0, 0, 1.3), "#111827", rot=(90, 0, 0), rough=0.35, bevel=0.08, sides=48)
+    k.cyl(1.08, 0.12, (0, 0.22, 1.3), "#0f2944", rot=(90, 0, 0), rough=0.3, bevel=0.04, sides=48)
+    k.torus(1.12, 0.075, (0, 0.30, 1.3), "#38bdf8", rot=(90, 0, 0), rough=0.2, emit=0.5, seg=48, ring=12)
     k.box((0.08, 0.07, 0.72), (0, 0.34, 1.58), "#e0f2fe", rough=0.2, emit=0.8, bevel=0.02)
     k.box((0.58, 0.07, 0.08), (0.25, 0.35, 1.25), "#e0f2fe", rough=0.2, emit=0.8, bevel=0.02)
 
