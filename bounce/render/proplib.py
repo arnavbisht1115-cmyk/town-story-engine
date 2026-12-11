@@ -143,6 +143,25 @@ def golden_key(k):
     k.box((0.36, 0.16, 0.14), (0.10, 0, 0.20), gold, bevel=0.035, rough=0.22, emit=0.18)
     k.box((0.14, 0.16, 0.24), (0.19, 0, 0.01), dark, bevel=0.025, rough=0.25, emit=0.12)
 
+def silver_key(k):
+    """Silver variant of the classic oversized Roblox key, with a bright metallic ring and teeth."""
+    silver, bright, dark = "#cbd5e1", "#f8fafc", "#64748b"
+    k.torus(0.30, 0.085, (0, 0, 1.02), silver, seg=32, ring=12, rough=0.18, emit=0.18)
+    k.torus(0.18, 0.035, (0, -0.015, 1.02), bright, seg=32, ring=10, rough=0.16, emit=0.28)
+    k.box((0.16, 0.16, 0.82), (0, 0, 0.48), silver, bevel=0.045, rough=0.18, emit=0.12)
+    k.box((0.36, 0.16, 0.14), (0.10, 0, 0.20), silver, bevel=0.035, rough=0.18, emit=0.12)
+    k.box((0.14, 0.16, 0.24), (0.19, 0, 0.01), dark, bevel=0.025, rough=0.22, emit=0.08)
+
+
+def wall_clock(k):
+    """Chunky blue-faced Roblox wall clock with luminous hands and tick marks."""
+    k.cyl(1.25, 0.28, (0, 0, 1.3), "#111827", rough=0.35, bevel=0.08, sides=48)
+    k.cyl(1.08, 0.12, (0, 0.22, 1.3), "#0f2944", rough=0.3, bevel=0.04, sides=48)
+    k.torus(1.12, 0.075, (0, 0.30, 1.3), "#38bdf8", rough=0.2, emit=0.5, seg=48, ring=12)
+    k.box((0.08, 0.07, 0.72), (0, 0.34, 1.58), "#e0f2fe", rough=0.2, emit=0.8, bevel=0.02)
+    k.box((0.58, 0.07, 0.08), (0.25, 0.35, 1.25), "#e0f2fe", rough=0.2, emit=0.8, bevel=0.02)
+
+
 def remote(k):
     k.box((0.36, 1.2, 0.16), (0, 0, 0.08), "#1f2937", bevel=0.08)
     k.cyl(0.07, 0.04, (0, 0.42, 0.17), "#ef4444", bevel=0.01)
@@ -630,7 +649,7 @@ def finish_ribbon(k):
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug knife soda toothbrush ticket golden_key remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug knife soda toothbrush ticket golden_key silver_key wall_clock remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf red_door "
