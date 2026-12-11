@@ -314,7 +314,8 @@ def main():
         if ep == "02" and "smashes the clock with a stone" in low:
             beat["do"].append(action("kai", "hold", at="w0", item="stone"))
             beat["do"].append(action("kai", "walk", at="w1", to=[0.0, -3.0]))
-            beat["do"].append(action("kai", "point", at="w3", xy=[0.0, -4.0], face="angry"))
+            beat["do"].append(action("kai", "pose", at="w2", pose={"rarm.swing": 135, "rarm.raise": -18, "torso.pitch": -12}, face="angry"))
+            beat["do"].append(action("kai", "pose", at="w4", pose={"rarm.swing": -28, "rarm.raise": 4, "torso.pitch": 10}, face="angry"))
         if ep == "05" and "jump through" in sentence.lower():
             for n in ("kai", "steve", "mira"):
                 if n in names:
