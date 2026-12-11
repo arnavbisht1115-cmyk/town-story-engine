@@ -109,13 +109,64 @@ def story_props(s):
     t = s.lower()
     props = []
     if "door" in t:
-        props.append({"prop": "door_leaf", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0})
+        props.append({"prop": "red_door", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0,
+                      "scale": 1.0})
     if "camera" in t or "photo" in t or "photograph" in t:
         props.append({"prop": "camera", "name": "camera", "pos": [0.8, -1.0, 0.0]})
     if "throws the silver key" in t:
         props.append({"prop": "golden_key", "name": "silver key", "pos": [3.0, -1.0, 0.0],
                       "scale": 0.55, "path": [["w0", 3.0, -1.0, 0], ["w5", -5.0, -6.0, 0]]})
     return props
+
+def story_sound_and_fx(s):
+    t = s.lower()
+    events = []
+    def sound(name, at="w0", gain=0.55):
+        events.append({"do": "sfx", "name": name, "at": at, "gain": gain})
+    def fx(kind, at="w0", **params):
+        events.append({"do": "fx", "kind": kind, "at": at, **params})
+
+    # Sound IDs below are already used by the renderer; no invented audio filenames.
+    if any(w in t for w in ("door slams", "slams shut", "crashes", "smashes", "hits the floor")):
+        sound("thud", "w1", 0.85)
+        fx("impact", "w1", pos=[0.0, -4.0, 0.2], radius=1.8, n=8)
+        fx("dust", "w1", pos=[0.0, -4.0, 0.0], n=8, spread=1.5, size=0.5)
+    elif any(w in t for w in ("knocks", "knocking", "scratching", "tapping")):
+        sound("hit_soft_light", "w1", 0.45)
+        fx("impact", "w1", pos=[0.0, -4.0, 1.0], radius=0.8, n=4)
+    if any(w in t for w in ("opens the door", "door opens", "door swings", "opens slowly")):
+        sound("whoosh", "w1", 0.45)
+        fx("dust", "w2", pos=[0.0, -4.0, 0.0], n=5, spread=1.0, size=0.35)
+    if any(w in t for w in ("key", "keyhole")):
+        sound("sparkle", "w1", 0.45)
+        fx("sparkle", "w1", pos=[0.0, -2.5, 2.0], n=4, area=0.8, size=0.8)
+    if any(w in t for w in ("camera flashes", "takes a photo", "mira grabs the camera")):
+        sound("ui_toggle", "w1", 0.65)
+        fx("flash", "w1", color="#ffffff", half=1.5, peak=0.55, frames=5)
+    if any(w in t for w in ("appears", "materializes", "shadowy version", "copycat", "fake steve")):
+        sound("ui_pop", "w1", 0.65)
+        fx("flash", "w1", color="#ef4444", half=2.0, peak=0.32, frames=6)
+        fx("sparkle", "w1", pos=[0.0, -3.0, 2.5], n=5, area=1.2)
+    if any(w in t for w in ("runs", "races", "chases", "escapes", "rushes")):
+        sound("whoosh", "w1", 0.4)
+    if any(w in t for w in ("falls", "fell", "tumbles", "drops out")):
+        sound("thud", "w2", 0.8)
+        fx("impact", "w2", pos=[0.0, -1.0, 0.2], radius=1.4, n=7)
+        fx("dust", "w2", pos=[0.0, -1.0, 0.0], n=7, spread=1.3, size=0.45)
+    if any(w in t for w in ("screams", "jumpscare", "jumps out", "lunges")):
+        sound("punch_light", "w1", 0.75)
+        fx("flash", "w1", color="#ef4444", half=2.0, peak=0.48, frames=5)
+    return events
+
+
+def story_look(set_name, sentence):
+    t = sentence.lower()
+    if set_name == "school_hall":
+        return "hall_night" if any(w in t for w in ("dark", "shadow", "midnight", "after hours", "flicker")) else "hall"
+    if set_name in ("bedroom", "baseplate_night"):
+        return "night" if any(w in t for w in ("shadow", "dark", "midnight", "horror", "screams", "glowing")) else ("room" if set_name == "bedroom" else "night")
+    return None
+
 
 def story_signs(s):
     t = s.lower()
@@ -166,6 +217,8 @@ def main():
             "life": [0, 0] if set_name in ("bedroom", "baseplate_night", "school_hall_night") else [3, 1],
             "do": story_actions(ep, sentence, names),
         }
+        beat["do"].extend(story_sound_and_fx(sentence))
+        beat["look"] = story_look(set_name, sentence)
         beat["props"] = story_props(sentence)
         beat["signs"] = story_signs(sentence)
         low = sentence.lower()
