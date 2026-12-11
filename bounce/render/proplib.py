@@ -558,6 +558,21 @@ def red_door(k):
     k.sphere(0.14, (1.35, 0.40, 2.7), "#facc15", rough=0.25, emit=0.2)
 
 
+def server_screen(k):
+    """Chunky floating server monitor with a luminous cyan display and dark frame."""
+    k.box((4.0, 0.34, 3.3), (0.0, 0.0, 2.2), "#111827", rough=0.45, bevel=0.12)
+    k.box((3.55, 0.08, 2.82), (0.0, 0.20, 2.25), "#0b2942", rough=0.25, emit=0.12, bevel=0.04)
+    k.box((0.08, 0.04, 2.4), (-1.35, 0.27, 2.25), "#38bdf8", rough=0.2, emit=0.8, bevel=0.01)
+    k.box((2.2, 0.04, 0.08), (0.0, 0.27, 1.55), "#38bdf8", rough=0.2, emit=0.8, bevel=0.01)
+    k.box((0.45, 0.25, 0.7), (0.0, 0.0, 0.35), "#374151", rough=0.6, bevel=0.04)
+
+
+def stone(k):
+    """Small rough low-poly stone prop."""
+    k.sphere(0.48, (0.0, 0.0, 0.43), "#64748b", rough=0.95)
+    k.box((0.62, 0.58, 0.22), (0.0, 0.0, 0.16), "#475569", rough=0.95, bevel=0.12)
+
+
 def statue_broken(k):
     """A broken stone statue on a pedestal: legs and half a torso standing, the head on the ground."""
     k.box((4.0, 4.0, 2.4), (0, 0, 1.2), STONE2, rough=0.9, bevel=0.15)
@@ -649,7 +664,7 @@ def finish_ribbon(k):
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug knife soda toothbrush ticket golden_key silver_key wall_clock remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug knife soda toothbrush ticket golden_key silver_key wall_clock server_screen stone remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf red_door "
