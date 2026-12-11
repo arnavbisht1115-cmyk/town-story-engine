@@ -21,6 +21,8 @@ PROPS = {
     "golden_key":   dict(size=(0.75, 0.25, 1.35), hand=True, grip=(0.0, 0.0, -1.2), hold_rot=(-90.0, 0.0, 0.0)),
     "silver_key":   dict(size=(0.75, 0.25, 1.35), hand=True, grip=(0.0, 0.0, -1.2), hold_rot=(-90.0, 0.0, 0.0)),
     "wall_clock":   dict(size=(2.6, 0.45, 2.6)),
+    "server_screen": dict(size=(3.8, 1.0, 3.2)),
+    "stone":        dict(size=(0.9, 0.8, 0.65), hand=True),
     "remote":       dict(size=(0.4, 1.3, 0.18), hand=True),
     "cookie":       dict(size=(0.6, 0.6, 0.15), hand=True),
     "pizza_slice":  dict(size=(1.0, 1.4, 0.15), hand=True),
