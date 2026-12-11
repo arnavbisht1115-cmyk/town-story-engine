@@ -918,6 +918,14 @@ def build_beat(plan, i):
         if kind == "glitch":
             C.shake(cam, tt, min(dur, tt + 0.42), amp=0.018, vamp=0.008, seed=17 + i)
             C.dutch(cam, tt, deg=4.5, snap=True)
+    # Give story-critical props a deliberate insert shot; the auto-cut system still covers the rest of the beat.
+    featured = next((pr for pr in S.props if pr.get("kind") == "lib" and
+                     any(w in (pr.get("name", "") + " " + pr.get("prop", "")).lower()
+                         for w in ("red door", "silver key", "wall clock", "server screen"))), None)
+    if featured:
+        tt = at("w1")
+        C.shot(S, tt, {"pos": featured["pos"], "size": featured["size"], "yaw": featured.get("yaw", 0)},
+               size="close", height="chest", az=0, move="push", amount=0.16)
     return S
 
 
