@@ -143,7 +143,12 @@ def story_sound_and_fx(s):
         fx("red_glow", "w2", pos=[0.0, -4.0, 2.8], color="#ef3340", radius=1.8, frames=26)
         fx("flicker", "w2", pos=[0.0, -2.0, 5.0], color="#ef4444", energy=420, frames=20)
     if any(w in t for w in ("knocks", "knock", "tapping", "scratching")):
-        sound("knock", "w1", 0.72)
+        if "three slow knocks" in t:
+            sound("knock", "w1", 0.72)
+            sound("knock", "w4", 0.72)
+            sound("knock", "w7", 0.72)
+        else:
+            sound("knock", "w1", 0.72)
         fx("impact", "w1", pos=[0.0, -4.0, 1.8], radius=0.9, n=5, frames=3)
     if any(w in t for w in ("whisper", "whispers", "voice says", "mouthing")):
         sound("whisper", "w2", 0.55)
