@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare a Season One episode for the Town Story Engine's real 3D renderer.
+"""Story-aware staging for BLOXORA Season One.
 
-Creates a 70-second-ready clip folder with sentence-level staging and the closest
-bundled classic Roblox cast already present in this repository.
+Each narration sentence becomes a beat, but actions are chosen from the actual story event.
+The engine's automatic coverage then cuts every <=2.2s; explicit actions are timed to words.
 """
 import argparse
 import json
@@ -17,20 +17,9 @@ import plan_story
 FPS, SEGMENTS, frames_of, build = plan_story.load(os.path.dirname(os.path.abspath(__file__)))
 '''
 
-CAST = {"kai": "kai", "steve": "jax", "mira": "nora"}
-POSITIONS = {"kai": [-4.2, 0.0, 0], "steve": [0.0, 0.0, 0], "mira": [4.2, 0.0, 0]}
-
-def choose_set(line):
-    s = line.lower()
-    if any(w in s for w in ("bedroom", "bed ", "wall", "door", "under his bed", "phone", "home")):
-        return "bedroom"
-    if any(w in s for w in ("school", "classroom", "class ", "bell", "locker", "teacher")):
-        return "school_hall_night" if any(w in s for w in ("midnight", "dark", "abandoned", "after school")) else "school_hall"
-    if any(w in s for w in ("town square", "town", "clock", "street", "road", "outside")):
-        return "park"
-    if any(w in s for w in ("arcade", "server", "screen", "admin", "game", "player", "copy", "computer")):
-        return "baseplate_night"
-    return "bedroom"
+CAST = {"kai": "kai", "steve": "jax", "mira": "mia",
+        "shadow_kai": "kai", "copy_steve": "jax",
+        "copy_kai": "kai", "copy_mira": "mia"}
 
 def clean_script(source):
     raw = source.read_text(encoding="utf-8").strip()
@@ -38,6 +27,109 @@ def clean_script(source):
     if lines and lines[0].strip().isupper() and len(lines[0].split()) <= 8:
         lines = lines[1:]
     return re.sub(r"\s+", " ", " ".join(lines)).strip()
+
+def choose_set(line):
+    s = line.lower()
+    if any(w in s for w in ("bedroom", "bed ", "under his bed", "wall", "door", "hallway", "window", "room")):
+        return "bedroom"
+    if any(w in s for w in ("school", "classroom", "class ", "bell", "locker")):
+        return "school_hall_night" if any(w in s for w in ("dark", "after school", "exactly 13:13")) else "school_hall"
+    if any(w in s for w in ("town square", "town", "clock", "street", "road", "outside", "rain")):
+        return "park"
+    if any(w in s for w in ("arcade", "server", "screen", "admin", "game", "player", "copy", "computer", "photograph", "camera")):
+        return "baseplate_night"
+    return "bedroom"
+
+def actors_for(sentence):
+    s = sentence.lower()
+    if "friends" in s or "everyone" in s or "they " in s or "three friends" in s:
+        return ["kai", "steve", "mira"]
+    names = [n for n in ("kai", "steve", "mira") if n in s]
+    return names or ["kai", "steve", "mira"]
+
+def base_positions(names):
+    slots = {"kai": [-3.2, -0.2, 12], "steve": [0.0, 1.0, 0], "mira": [3.2, -0.2, -12],
+             "shadow_kai": [0.0, -3.5, 180], "copy_steve": [3.0, -2.5, 180],
+             "copy_kai": [-3.0, -2.5, 180], "copy_mira": [0.0, -3.5, 180]}
+    return {n: slots[n] for n in names}
+
+def action(who, verb, at="w0", **kw):
+    return {"who": who, "do": verb, "at": at, **kw}
+
+def story_actions(ep, s, names):
+    t = s.lower()
+    out = []
+    def add(who, verb, at="w0", **kw):
+        if who not in [x["who"] for x in out]:
+            out.append(action(who, verb, at, **kw))
+        else:
+            out.append(action(who, verb, at, **kw))
+
+    # Core physical beats: movement, interaction, reaction and consequence.
+    if any(x in t for x in ("appears", "opens", "flashes", "ticks", "knocks", "starts scratching", "lights up")):
+        add("kai", "backwards", dist=1.8, dur=0.65)
+        add("mira", "shock", at="w1")
+        add("steve", "turn", at="w2", yaw=35)
+    if any(x in t for x in ("arrive", "race", "runs", "run ", "chase", "escape", "rush", "jump through")):
+        add("kai", "run", at="w0", to=[1.0, -1.0])
+        add("steve", "run", at="w1", to=[-1.5, -1.0])
+        add("mira", "run", at="w2", to=[3.0, -1.5])
+    if any(x in t for x in ("touches", "grabs", "pulls", "reaches", "turns it", "throws", "smashes", "slams")):
+        focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
+        add(focus, "point", at="w1", xy=[0.0, -3.0], face="determined")
+        add(focus, "look", at="w3", turn=22, nod=12)
+    if any(x in t for x in ("whisper", "voice", "hears", "tapping", "counting down", "screams")):
+        add("kai", "shock", at="w0")
+        add("steve", "look", at="w1", turn=55)
+        add("mira", "look", at="w2", turn=-55)
+    if any(x in t for x in ("finds", "notices", "sees", "spots", "discovers", "message")):
+        focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
+        add(focus, "point", at="w1", xy=[0.0, -3.0], face="shock")
+        add("kai" if focus != "kai" else "steve", "look", at="w2", turn=28)
+    if any(x in t for x in ("falls", "fell", "tumbles", "drops out")):
+        add("steve" if "steve" in t else "kai", "fall", at="w2", face="fear")
+    if any(x in t for x in ("freezes", "frozen", "stops time", "stands still")):
+        for n in names:
+            if n in ("steve", "mira"):
+                add(n, "pose", at="w0", pose={"torso.pitch": -8, "head.nod": 4}, face="shock")
+    if any(x in t for x in ("turn", "turns", "look", "looks", "stares", "points")):
+        focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
+        add(focus, "look", at="w0", turn=38)
+    if any(x in t for x in ("asks", "says", "tells", "whispers")):
+        focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
+        add(focus, "wave", at="w1", side="r", face="worried")
+    if not out:
+        focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
+        add(focus, "look", at="w0", turn=18, nod=8)
+        add(focus, "face", at="w1", face="worried" if ep in ("01", "03", "04", "05") else "confused")
+    return out
+
+def story_props(s):
+    t = s.lower()
+    props = []
+    if "door" in t:
+        props.append({"prop": "door_leaf", "name": "red door", "pos": [0.0, -4.5, 0.0], "yaw": 0})
+    if "key" in t:
+        props.append({"prop": "golden_key", "name": "silver key", "pos": [-1.5, -1.0, 0.0], "scale": 0.55})
+    if "camera" in t or "photo" in t or "photograph" in t:
+        props.append({"prop": "camera", "name": "camera", "pos": [0.8, -1.0, 0.0]})
+    if "phone" in t or "selfie" in t:
+        props.append({"prop": "phone", "name": "phone", "pos": [0.8, -1.0, 0.0]})
+    return props
+
+def story_signs(s):
+    t = s.lower()
+    if "one minute left" in t:
+        return [{"text": "ONE MINUTE LEFT", "pos": [0, -2, 7], "show": "w0", "color": "#38bdf8", "size": 1.0}]
+    if "13:13" in t:
+        return [{"text": "13:13", "pos": [0, -2, 6], "show": "w0", "color": "#38bdf8", "size": 1.25}]
+    if "player one is still inside" in t:
+        return [{"text": "PLAYER ONE IS STILL INSIDE", "pos": [0, -2, 7], "show": "w0", "color": "#60a5fa", "size": 0.9}]
+    if "player four has joined" in t:
+        return [{"text": "PLAYER FOUR HAS JOINED", "pos": [0, -2, 7], "show": "w0", "color": "#60a5fa", "size": 0.9}]
+    if "admin" in t or "online in your room" in t:
+        return [{"text": "ADMIN  •  ONLINE", "pos": [0, -2, 7], "show": "w0", "color": "#ef4444", "size": 1.0}]
+    return []
 
 def main():
     ap = argparse.ArgumentParser()
@@ -52,41 +144,48 @@ def main():
     if not text:
         raise SystemExit("Episode script is empty after removing its title.")
     (clip / "script.txt").write_text(text + "\n", encoding="utf-8")
+    ep_match = re.search(r"season1_(\d{2})_", a.clip)
+    ep = ep_match.group(1) if ep_match else "01"
     sentences = [s.strip() for s in re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", text) if s.strip()]
     beats = []
-    for i, sentence in enumerate(sentences):
+    for sentence in sentences:
         set_name = choose_set(sentence)
+        names = actors_for(sentence)
+        if ep == "01" and "shadowy version" in sentence.lower():
+            names = ["kai", "shadow_kai"]
+        if ep == "03" and "second steve" in sentence.lower():
+            names = ["kai", "steve", "mira", "copy_steve"]
+        if ep == "04" and "three figures" in sentence.lower():
+            names = ["kai", "steve", "mira", "copy_kai", "copy_steve", "copy_mira"]
+        if ep == "04" and "copy of kai" in sentence.lower():
+            names = ["kai", "copy_kai"]
         beat = {
             "text": sentence,
             "set": set_name,
-            "place": POSITIONS,
-            "life": [0, 0] if set_name in ("bedroom", "baseplate_night", "school_hall_night") else [4, 2],
+            "place": base_positions(names),
+            "life": [0, 0] if set_name in ("bedroom", "baseplate_night", "school_hall_night") else [3, 1],
+            "do": story_actions(ep, sentence, names),
         }
-        words = sentence.lower()
-        actions = []
-        if i == 0:
-            # A clear, moving first-second hook: Kai recoils from the first supernatural reveal.
-            actions.append({"who": "kai", "do": "backwards", "dist": 3.2, "dur": 0.9, "at": "w0"})
-            actions.append({"who": "mira", "do": "shock", "at": "w0"})
-        else:
-            if any(w in words for w in ("runs", "run ", "races", "race ", "chase", "rushes", "sprints")):
-                actions.append({"who": "kai", "do": "run", "to": [1.5, 0.0], "at": "w0"})
-            if any(w in words for w in ("falls", "fell", "tumbles", "dropped")):
-                actions.append({"who": "kai", "do": "fall", "face": "fear", "at": "w0"})
-            if any(w in words for w in ("whispers", "whispered", "screams", "shouts", "appears", "reveals", "turns")):
-                focus = "mira" if "mira" in words else ("steve" if "steve" in words else "kai")
-                actions.append({"who": focus, "do": "shock", "at": "w0"})
-            if any(w in words for w in ("looks", "stares", "notices", "hears", "watches")):
-                focus = "mira" if "mira" in words else ("steve" if "steve" in words else "kai")
-                actions.append({"who": focus, "do": "look", "turn": 35, "at": "w0"})
-        if actions:
-            beat["do"] = actions
+        beat["props"] = story_props(sentence)
+        beat["signs"] = story_signs(sentence)
+        if ep == "01" and "shadowy version" in sentence.lower():
+            beat["do"].append(action("shadow_kai", "point", at="w1", xy=[-3.2, -0.2], face="angry"))
+            beat["do"].append(action("kai", "backwards", at="w2", dist=1.5, dur=0.55))
+        if ep == "03" and "second steve" in sentence.lower():
+            beat["do"].append(action("copy_steve", "shock", at="w1"))
+            beat["do"].append(action("steve", "backwards", at="w2", dist=1.5, dur=0.6))
+        if ep == "04" and "three figures" in sentence.lower():
+            for n in ("copy_kai", "copy_steve", "copy_mira"):
+                beat["do"].append(action(n, "pose", at="w1", pose={"rarm.swing": 35}, face="neutral"))
+        if ep == "05" and "jump through" in sentence.lower():
+            for n in ("kai", "steve", "mira"):
+                if n in names:
+                    beat["do"].append(action(n, "jump", at="w2", dx=0.0, dy=-1.5, height=2.0))
         beats.append(beat)
     if not beats:
         raise SystemExit("No usable story beats were found.")
     (clip / "plan.json").write_text(json.dumps({"cast": CAST, "beats": beats}, indent=2), encoding="utf-8")
     (clip / "story.py").write_text(STUB, encoding="utf-8")
-    print(f"Prepared {a.clip}: {len(beats)} staged beats, cast={CAST}")
-
+    print(f"Prepared {a.clip}: {len(beats)} story-staged beats, cast={CAST}")
 if __name__ == "__main__":
     main()
