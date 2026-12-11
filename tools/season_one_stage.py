@@ -153,7 +153,7 @@ def main():
         names = actors_for(sentence)
         if ep == "01" and "shadowy version" in sentence.lower():
             names = ["kai", "shadow_kai"]
-        if ep == "03" and "second steve" in sentence.lower():
+        if ep == "03" and any(x in sentence.lower() for x in ("second steve", "copycat", "fake steve")):
             names = ["kai", "steve", "mira", "copy_steve"]
         if ep == "04" and "three figures" in sentence.lower():
             names = ["kai", "steve", "mira", "copy_kai", "copy_steve", "copy_mira"]
