@@ -487,6 +487,16 @@ def build_beat(plan, i):
         if verb == "sfx":
             S.effect(t, "sfx", name=d["name"], gain=d.get("gain", 0.8), dur=d.get("dur"))
             continue
+        if verb == "fx":
+            kind = d.get("kind", "sparkle")
+            params = dict(d.get("params", {}))
+            if "who" in d:
+                actor = actors[d["who"]]
+                params.setdefault("pos", (actor.value("root.x", t), actor.value("root.y", t), 2.0))
+            elif "pos" in d:
+                params["pos"] = tuple(d["pos"])
+            S.effect(t, kind, **params)
+            continue
         a = actors[d["who"]]
         busy.add(d["who"])
         if verb in ("walk", "run", "scurry", "carry"):
