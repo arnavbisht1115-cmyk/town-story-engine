@@ -182,17 +182,33 @@ def _flash_alpha(effects, t):
 def captions(fdir, data):
     """Burn flash effects and captions into the rendered frames (in place)."""
     caps = data.get("captions") or []
-    flashes = [e for e in (data.get("effects") or []) if e.get("kind") == "flash"]
-    if not caps and not flashes:
+    effects = data.get("effects") or []
+    flashes = [e for e in effects if e.get("kind") == "flash"]
+    glitches = [e for e in effects if e.get("kind") == "glitch"]
+    if not caps and not flashes and not glitches:
         return
     fps = data["fps"]
     for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
-        if not live and fa <= 0:
+        active_glitches = [e for e in glitches if e["t"] <= t < e["t"] + e.get("frames", 8) / 30.0]
+        if not live and fa <= 0 and not active_glitches:
             continue
         img = Image.open(f).convert("RGBA")
+        if active_glitches:
+            arr = np.asarray(img.convert("RGB")).copy()
+            seed = int(t * fps * 997) & 0xffffffff
+            rng = np.random.default_rng(seed)
+            strength = max(float(e.get("strength", 0.6)) for e in active_glitches)
+            h, w = arr.shape[:2]
+            for _ in range(2 + int(4 * strength)):
+                y0 = int(rng.integers(0, max(1, h - 4)))
+                band = int(rng.integers(2, max(3, int(8 + 20 * strength))))
+                dx = int(rng.integers(-1, 2 + int(18 * strength)))
+                arr[y0:min(h, y0 + band)] = np.roll(arr[y0:min(h, y0 + band)], dx, axis=1)
+            arr[:, :, 0] = np.roll(arr[:, :, 0], max(1, int(2 * strength)), axis=1)
+            img = Image.fromarray(arr, "RGB").convert("RGBA")
         if fa > 0:
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
         if live:
