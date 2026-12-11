@@ -1431,6 +1431,23 @@ def build_effects(data):
                 sc = pulse * (1.0 - 0.25 * u)
                 ob.scale = (sc, sc, sc)
                 ob.keyframe_insert("scale", frame=f0 + j)
+        elif kind == "eyes":
+            color = e.get("color", "#ef4444")
+            material = emit_mat("horror_eyes", color, e.get("energy", 9.0))
+            x, y, z = e["pos"]
+            radius = float(e.get("radius", 0.12))
+            for side in (-1, 1):
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, radius=radius,
+                                                     location=(x + side * 0.22, y, z))
+                eye = bpy.context.object
+                eye.name = "glowing_horror_eye"
+                eye.data.materials.append(material)
+                frames = max(4, int(round(e.get("frames", 24) * k)))
+                _key_life(eye, f0, f0 + frames)
+                for j in range(frames + 1):
+                    pulse = 0.8 + 0.2 * math.sin(j / frames * math.pi * 4)
+                    eye.scale = (pulse, pulse, pulse)
+                    eye.keyframe_insert("scale", frame=f0 + j)
         elif kind == "flicker":
             light_data = bpy.data.lights.new("horror_flicker", type="POINT")
             light_data.color = tuple(hexcol(e.get("color", "#ef4444"))[:3])
