@@ -12,6 +12,13 @@ on:
       - "tools/season_one_render.py"
       - "bounce/tools/vo_prep.py"
       - "bounce/clips/queue/season_01/**"
+      - "audio_tools/mix.py"
+      - "bounce/render/sets.py"
+      - "bounce/render/proplib.py"
+      - "bounce/core/propinfo.py"
+      - "bounce/tools/post.py"
+      - "bounce/tools/story_render.py"
+      - "bounce/tools/plan_story.py"
   workflow_dispatch:
 
 permissions:
