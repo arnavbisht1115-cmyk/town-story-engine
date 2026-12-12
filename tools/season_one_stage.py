@@ -105,6 +105,86 @@ def story_actions(ep, s, names):
         add(focus, "face", at="w1", face="worried" if ep in ("01", "03", "04", "05") else "confused")
     return out
 
+
+def story_shots(sentence, names):
+    """Director coverage: focus on the action and cut to the reacting character."""
+    t = sentence.lower()
+    shots = []
+    def add(at, who, size="medium", height="chest", az=18, follow=False):
+        shots.append({"at": at, "on": who, "size": size, "height": height, "az": az, "follow": follow})
+    if any(x in t for x in ("calls steve", "calls steve and mira", "calls his friends")):
+        add("w0", "kai", "close", "chest", 12)
+        if "steve" in t: add("w3", "steve", "close", "chest", -18)
+        if "mira" in t: add("w6", "mira", "close", "chest", 22)
+    elif any(x in t for x in ("runs", "run ", "chase", "escape", "rush", "arrive", "race")):
+        add("w0", "kai", "wide", "ground", 48, True)
+        add("w3", "steve" if "steve" in names else "kai", "medium", "chest", -35, True)
+    elif any(x in t for x in ("whisper", "voice", "knock", "tapping", "scratching", "screams")):
+        add("w0", "kai", "close", "chest", -15)
+        add("w2", "mira" if "mira" in names else "steve", "close", "chest", 25)
+        add("w4", "kai", "wide", "high", 55)
+    else:
+        focus = "mira" if "mira" in t else ("steve" if "steve" in t else "kai")
+        add("w0", focus, "medium", "chest", 18)
+        add("w3", focus, "close", "chest", -24)
+    return shots
+
+def add_physical_actions(sentence, names, actions):
+    """Add explicit physical beats instead of leaving named events to generic idle motion."""
+    t = sentence.lower()
+    present = set(names)
+    def add(who, verb, at="w0", **kw):
+        if who in present: actions.append(action(who, verb, at, **kw))
+    if any(x in t for x in ("calls steve", "calls steve and mira", "calls his friends")):
+        add("kai", "hold", "w0", item="phone")
+        add("kai", "look", "w1", turn=12, nod=5)
+        add("steve", "hold", "w0", item="phone")
+        add("steve", "look", "w1", turn=20)
+        add("mira", "hold", "w0", item="phone")
+        add("mira", "look", "w1", turn=-18)
+    if "arrive" in t or "arrives" in t:
+        add("steve", "run", "w0", to=[0.5, -1.8])
+        add("mira", "run", "w1", to=[2.0, -1.5])
+        add("kai", "turn", "w2", yaw=35)
+    if any(x in t for x in ("knocks", "knock", "tapping", "scratching")):
+        add("kai", "shock", "w0", face="fear")
+        add("steve", "look", "w1", turn=45)
+        add("mira", "look", "w2", turn=-45)
+    if "touches the red paint" in t or "touches the paint" in t:
+        add("mira", "walk", "w0", to=[0.0, -2.8])
+        add("mira", "pose", "w2", pose={"torso.pitch": 18, "rarm.swing": 72, "rarm.raise": -8}, face="curious")
+    if "finds a small silver key" in t:
+        add("kai", "walk", "w0", to=[-1.0, -2.0])
+        add("kai", "pose", "w1", pose={"torso.pitch": 38, "head.nod": 18, "rarm.swing": 72}, face="curious")
+        add("kai", "hold", "w3", item="silver_key")
+    if "turns it in the keyhole" in t or "turns the key" in t:
+        add("kai", "walk", "w0", to=[0.0, -3.2])
+        add("kai", "hold", "w1", item="silver_key")
+        add("kai", "pose", "w3", pose={"torso.pitch": 8, "rarm.swing": 35}, face="determined")
+    if "throws the silver key" in t:
+        add("mira", "pose", "w0", pose={"torso.twist": 25, "rarm.swing": 160, "rarm.raise": -25}, face="determined")
+    if "looks at his palm" in t or "key is resting there" in t:
+        add("steve", "hold", "w0", item="silver_key")
+        add("steve", "look", "w1", turn=-8, nod=20)
+        add("kai", "look", "w2", turn=25)
+        add("mira", "shock", "w3", face="shock")
+    if "freezes the entire town" in t or "everything freezes" in t:
+        add("kai", "run", "w0", to=[1.5, -1.0])
+        add("steve", "pose", "w0", pose={"torso.pitch": -8}, face="shock", keep=True)
+        add("mira", "pose", "w0", pose={"head.turn": 14}, face="shock", keep=True)
+    if "swaps steve's backpack" in t or "rubber duck" in t:
+        add("kai", "walk", "w0", to=[0.0, -1.8])
+        add("kai", "point", "w2", xy=[0.0, -2.0], face="mischievous")
+        add("steve", "look", "w4", turn=25, face="confused")
+    if "wallpaper" in t or "pulls the wallpaper" in t:
+        add("kai", "walk", "w0", to=[0.0, -2.5])
+        add("kai", "pose", "w2", pose={"torso.pitch": 20, "rarm.swing": 78}, face="shock")
+        add("steve", "backwards", "w3", dist=1.0, dur=0.5)
+        add("mira", "backwards", "w4", dist=1.0, dur=0.5)
+    if "jump through" in t:
+        for who in ("kai", "steve", "mira"): add(who, "jump", "w1", dx=0.0, dy=-1.5, height=2.0)
+    return actions
+
 def story_props(s):
     t = s.lower()
     props = []
@@ -288,6 +368,8 @@ def main():
             "life": [0, 0] if set_name in ("bedroom", "baseplate_night", "school_hall_night") else [3, 1],
             "do": story_actions(ep, sentence, names),
         }
+        beat["do"] = add_physical_actions(sentence, names, beat["do"])
+        beat["shots"] = story_shots(sentence, names)
         beat["do"].extend(story_sound_and_fx(sentence))
         beat["look"] = story_look(set_name, sentence)
         beat["props"] = story_props(sentence)
