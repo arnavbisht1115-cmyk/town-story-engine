@@ -185,6 +185,8 @@ def cmd_check(a):
             print("    - " + m)
         bad += len(msgs)
     print("\n%d problem(s)" % bad)
+    if bad:
+        raise SystemExit(1)
 
 
 def _render(a, extra):
