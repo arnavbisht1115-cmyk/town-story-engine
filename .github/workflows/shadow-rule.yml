@@ -28,11 +28,11 @@ jobs:
           python setup_check.py --fix
           blender --version
           ffmpeg -version | head -n 1
-      - name: Prepare Kai, Steve and Mia's film
+      - name: Prepare Kai, Steve and Mira's film
         run: python make_video.py new shadow_rule --script bounce/clips/shadow_rule/script.txt
       - name: Create narration and 70-second word timings
         run: python make_video.py voice shadow_rule --target 70
-      - name: Check scene staging
+      - name: Check scene staging (fail the render on any blocking issue)
         run: python make_video.py check shadow_rule
       - name: Save prepared film inputs
         uses: actions/upload-artifact@v4
